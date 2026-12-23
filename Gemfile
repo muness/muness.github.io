@@ -3,6 +3,7 @@
 source "https://rubygems.org"
 
 gem "jekyll-theme-chirpy", "~> 6.0"
+gem "bigdecimal"
 
 group :test do
   gem "html-proofer", "~> 3.18"
