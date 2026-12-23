@@ -32,7 +32,7 @@ layout: consultancy
       >
     </div>
     <p id="writing-filter-status" class="consultancy-writing-search__status" role="status" aria-live="polite">
-      {{ total_posts }} essays, {{ years | last }}–{{ years | first }}
+      {{ total_posts }} essays, {{ years | last | remove: '|' }}–{{ years | first | remove: '|' }}
     </p>
   </div>
 </header>
@@ -60,8 +60,8 @@ layout: consultancy
   </div>
   <ol class="consultancy-writing-picks__list">
     <li>
-      <a href="/posts/building-software-with-ai/">Building Software With AI</a>
-      <p>Three projects—hi-fi hardware, Linux kernel fixes, and a spreadsheet replacement—and how we judged which code to keep.</p>
+      <a href="/posts/agent-work-that-changes-behavior/">Agent Work That Changes Behavior</a>
+      <p>Why useful agent work comes from context-bearing workflows that change the next run, not smarter chatbots.</p>
     </li>
     <li>
       <a href="/posts/replacing-the-implementation-without-losing-the-decisions/">Replacing the Implementation Without Losing the Decisions</a>

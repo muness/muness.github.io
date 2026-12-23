@@ -1067,10 +1067,13 @@ html {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
+  text-decoration: none;
 }
 
 .consultancy-writing-picks__list a:hover {
   color: var(--consult-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }
 
 .consultancy-writing-picks__list p {
