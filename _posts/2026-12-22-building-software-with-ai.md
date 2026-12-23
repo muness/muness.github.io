@@ -4,7 +4,7 @@ date: 2026-12-22 18:30:00 -0500
 author: muness
 toc: true
 comments: true
-excerpt: "An engineering leader asked why he should trust an AI-built demo to be maintainable or scale. Three projects—a hi-fi controller, Apple Silicon Linux kernel work, and a spreadsheet replacement—and what actually let us judge each one."
+excerpt: "An engineering leader asked me why he should trust an AI-built demo to be maintainable or scale. I walked through three projects—a hi-fi controller, Apple Silicon Linux kernel work, and a spreadsheet replacement—and what let us judge each one."
 ---
 
 An engineering leader wrote to ask about building software with AI for large enterprises. His worry was that a vague prompt could produce a demo that looked like it worked, but leave behind code that was hard to read, hard to maintain, and untested at scale. Prompt it again and you might get a different result without knowing what changed. He was thinking about software another team would have to live with after the demo.
