@@ -31,7 +31,7 @@ In [Stratechery](https://stratechery.com/2026/eero-enterprise-the-ai-software-pa
 
 I built the hi-fi controller for my own setup; finding other users came later. I didn't need a plan for somebody else to maintain it before trying it at home.
 
-I used to call this “bug-driven development.” A complaint about an awkward control shows what someone tried to do and where they got stuck. I can try a fix with that person before changing it for everybody. At a financial firm I'd run the equivalent experiment on a copy of the data or alongside the system that does the real work. I'd give the prototype read-only access and have analysts compare its results with the live system. It wouldn't be able to change anyone's account.
+I used to call this “bug-driven development”; now I call it “outcome-driven development.” A complaint about an awkward control shows what someone tried to do and where they got stuck. I can try a fix with that person before changing it for everybody. At a financial firm I'd run the equivalent experiment on a copy of the data or alongside the system that does the real work. I'd give the prototype read-only access and have analysts compare its results with the live system. It wouldn't be able to change anyone's account.
 
 When a control feels slow, the delay could be in the music server, my routing code, or the controller waiting for an update; packaging the app for a Pi is a separate problem. I use [problem weaving](https://github.com/open-horizon-labs/skills/blob/master/problem-weave/SKILL.md) to look across those problems before deciding [what kind of change fits](https://github.com/open-horizon-labs/skills/tree/master/solution-space), and I don't hold a throwaway experiment to the same review standard as code we plan to keep.
 
