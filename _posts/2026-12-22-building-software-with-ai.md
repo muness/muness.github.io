@@ -117,7 +117,17 @@ Sometimes the cases add up to a different design. In the first hi-fi version, I 
 
 Before rewriting, I need to know what the old program gets right, what the replacement must do better, and how I'll find out before I switch.
 
-This is what I take from [Chad Fowler's Phoenix Architecture](https://chadfowler.com/regenerative-software/). Fowler's essay [The Specification Is Not a Document](https://chadfowler.com/regenerative-software/3mtgs36dnq22o/) explains why the rules, tests, and evidence don't have to live in one file. Rewrites usually lose the ugly bits that kept real edge cases working. [Find out what those bits do before you delete them](https://muness.com/posts/replacing-the-implementation-without-losing-the-decisions/). Move the rules, examples, design checks, and deployment requirements out of the code you're about to replace, then run [a simpler implementation](https://muness.com/posts/delete-the-code-keep-what-we-learned/) alongside the old one and compare their outputs. Where the two versions produce different results, ask the people who own the rules to approve the changes before switching. That's the same exercise we ran with the spreadsheet.
+This is what I take from [Chad Fowler's Phoenix Architecture](https://chadfowler.com/regenerative-software/). In [The Specification Is Not a Document](https://chadfowler.com/regenerative-software/3mtgs36dnq22o/), Fowler argues that rules, tests, and evidence don't live in one master file:
+
+> There is no `SPEC.md`. No 900-page requirements document. No canonical YAML file. No giant prompt that somebody feeds to an agent. There is not even a directory you can browse and reasonably call *the specification*.
+
+Rewrites usually lose the ugly edge cases that kept production working. As I wrote in [Replacing the Implementation Without Losing the Decisions](https://muness.com/posts/replacing-the-implementation-without-losing-the-decisions/), "The code was supposed to be disposable. The decisions trapped inside it were not."
+
+Before deleting an old implementation, move its rules, examples, design checks, and deployment requirements outside the code, then run a simpler replacement alongside the old version and have the people who own the rules settle every disagreement. Fowler puts the test plainly:
+
+> Regeneration tests whether we captured enough. When a regenerated implementation cannot reproduce something important, we have discovered knowledge still trapped in the old artifact.
+
+That's the same exercise we ran with the spreadsheet, and [why I want to delete the code](https://muness.com/posts/delete-the-code-keep-what-we-learned/): "Keep what we learned. Stop maintaining how we learned it."
 
 ### Replaying real backend traffic
 
