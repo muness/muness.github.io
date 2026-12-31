@@ -150,6 +150,7 @@ Whenever a design feels tangled or detached from reality, you need questions to 
 | **Isolated variation** | What if X happens without Y, or from another entry point? | Bundled responsibilities (accidental coupling). | Treating a flow as an indivisible atom. |
 | **Joint and temporal variation** | What if X changes while Y is in flight, retries, or runs at scale? | Guarantees you got for free from proximity (necessary coupling). | Decoupling in time while dropping invariants. |
 | **Form swap** | Hold the problem fixed and sketch another shape: does this tie stay? | Domain invariants vs. artifacts of your design. | Mistaking your design's constraints for a law of nature. |
+| **Recombine** | If these parts vary independently, what possibilities have we overlooked? | Unseen combinations the same capabilities already support. | Stopping at the first familiar recipe. |
 | **Indistinguishable worlds** | Can situations look identical to the machine while needing different actions? | Dropped distinctions across the world/machine boundary. | Confusing passing internal checks with external truth. |
 | **Enforcement trace** | If every component succeeds locally, where can the failure be stopped anyway, and with what knowledge? | Whether an invariant is authenticated and enforced or named. | Whiteboard capability boxes with no runtime owner. |
 | **Cancel the future** | What breaks if change Z is needed? What do we regret if Z never happens? | Generativity vs. central planning. | Paying for imaginary futures, or locking in irreversible loss. |
@@ -166,7 +167,7 @@ Coding agents drop translation cost, and the risk shows up right away: *cheap ge
 
 What cheap materialization *does* give us is a lab for testing design boundaries. You can sketch competing solutions, have agents materialize them against data, hit them with a requirement withheld until after they run, and watch which bends versus which breaks. You can write metamorphic tests (varying an input along a dimension and checking what changes and what stays invariant) to turn counterfactuals into automated checks.[^metamorphic] Then you keep the invariants, the checks, and the counterexamples you learned, and delete the code you don't need.
 
-Hickey closed *Simple Made Easy* with Dijkstra's reminder that programming is about thinking, not typing, and with his warning that simplicity is a choice requiring sensibilities we cultivate on purpose. Now that tools absorb much of the typing, it's even more important to figure out what belongs together, what belongs apart, where local knowledge sits in time and place, and how to find out where we are wrong.
+Hickey closed *Simple Made Easy* with Dijkstra's reminder that programming is about thinking, not typing, and with his warning that simplicity is a choice requiring sensibilities we cultivate on purpose. Now that tools absorb much of the typing, it's even more important to figure out what belongs together, what belongs apart, where local knowledge sits in time and place, and how cheaply and how soon we can find out where we are wrong.
 
 ## Sources and notes
 
