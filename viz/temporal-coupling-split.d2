@@ -1,0 +1,129 @@
+direction: down
+
+vars: {
+  border-color: "#1E293B"
+  accent-color: "#64748B"
+  muted-color: "#94A3B8"
+  text-color: "#1E293B"
+  subtitle-color: "#64748B"
+  panel-fill: "#F8FAFC"
+  warn-stroke: "#9A3412"
+  warn-fill: "#FFF7ED"
+}
+
+classes: {
+  stage: {
+    style: {
+      stroke: ${border-color}
+      stroke-width: 2
+      fill: "#FFFFFF"
+      font-color: ${text-color}
+      font-size: 16
+      bold: true
+    }
+  }
+  strand: {
+    style: {
+      stroke: ${accent-color}
+      stroke-width: 2
+      fill: "#FFFFFF"
+      font-color: ${text-color}
+      font-size: 15
+    }
+  }
+  worldbox: {
+    style: {
+      stroke: ${warn-stroke}
+      stroke-width: 2
+      stroke-dash: 4
+      fill: ${warn-fill}
+      font-color: ${text-color}
+      font-size: 15
+    }
+  }
+  edge: {
+    style: {
+      stroke: ${accent-color}
+      stroke-width: 2
+      font-color: ${subtitle-color}
+      font-size: 13
+    }
+  }
+  note: {
+    shape: text
+    style: {
+      font-color: ${subtitle-color}
+      font-size: 14
+      italic: true
+    }
+  }
+}
+
+approve: {
+  class: stage
+  label: "Approval\n\"Pay Vendor X tomorrow\""
+}
+
+gap: "Across the time gap" {
+  label.near: outside-top-left
+  style: {
+    stroke: ${muted-color}
+    stroke-width: 2
+    stroke-dash: 3
+    fill: ${panel-fill}
+    font-color: ${subtitle-color}
+    font-size: 14
+    bold: true
+  }
+
+  # Declared right-to-left so dagre lays out left-to-right.
+  remember: {
+    class: strand
+    label: "Remember across retries\nEffect reconciliation\n(timeout is not permission to repeat)"
+  }
+
+  recheck: {
+    class: strand
+    label: "Recheck at execution\nAuthority & holds\n(status may have changed overnight)"
+  }
+
+  fix: {
+    class: strand
+    label: "Pin at approval\nAmount & destination\n(do not re-read a mutable draft)"
+  }
+}
+
+effect: {
+  class: stage
+  label: "Point of effect\nWhere the machine can still say no"
+}
+
+world: {
+  class: worldbox
+  label: "External world\nFacts of time & place arrive late\n(e.g. paid by card yesterday; shipment refused)"
+}
+
+approve -> gap.remember: {class: edge; label: "ambiguous failure"}
+approve -> gap.recheck: {class: edge; label: "decoupled in time"}
+approve -> gap.fix: {class: edge; label: "must stay fixed"}
+
+gap.remember -> effect: {class: edge}
+gap.recheck -> effect: {class: edge}
+gap.fix -> effect: {class: edge}
+
+effect -> world: {
+  style: {
+    stroke: ${warn-stroke}
+    stroke-width: 2
+    stroke-dash: 4
+    font-color: ${warn-stroke}
+    font-size: 13
+  }
+  label: "green in machine, stale in world"
+}
+
+caption: {
+  class: note
+  label: "Decoupling in time removes guarantees you got for free.\nApproval hides temporal obligations and a boundary to the world."
+  near: bottom-center
+}
