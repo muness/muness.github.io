@@ -1,5 +1,5 @@
 ---
-title: "How Do You Know What to Take Apart?"
+title: "Taking Things Apart"
 date: 2026-12-31 12:00:00 -0500
 author: muness
 toc: true
@@ -167,7 +167,7 @@ Coding agents drop translation cost, and the risk shows up right away: *cheap ge
 
 What cheap materialization *does* give us is a lab for testing design boundaries. You can sketch competing solutions, have agents materialize them against data, hit them with a requirement withheld until after they run, and watch which bends versus which breaks. You can write metamorphic tests (varying an input along a dimension and checking what changes and what stays invariant) to turn counterfactuals into automated checks.[^metamorphic] Then you keep the invariants, the checks, and the counterexamples you learned, and delete the code you don't need.
 
-Hickey closed *Simple Made Easy* with Dijkstra's reminder that programming is about thinking, not typing, and with his warning that simplicity is a choice requiring sensibilities we cultivate on purpose. Now that tools absorb much of the typing, it's even more important to figure out what belongs together, what belongs apart, where local knowledge sits in time and place, and how cheaply and how soon we can find out where we are wrong.
+I think part of what Hickey calls "the job of designing" is learning to notice when two things happen together only because nobody's tried changing one of them. We can afford to try that a lot more often now.
 
 ## Sources and notes
 
