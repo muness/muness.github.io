@@ -15,7 +15,7 @@ That shift broke the assumptions behind how I used to teach software design. In 
 
 Today that framework needs a second reboot—enough of one that it only borrows from Hickey rather than living inside his outline. Code itself is no longer the scarce step. Once coding stops being the constraint, the hard work is moving with the new bottleneck: discovering what a messy domain actually requires, verifying it without drowning the people who know the answers, and leaving behind artifacts that outlive any single implementation.
 
-[![Three stages of the constraint shift: before coding agents engineering was the bottleneck; squeezing the coding side floods SMEs, ops, and verification; moving with the constraint works one narrow Hora subassembly at a time through a shared executable surface.](/assets/img/squeezing-the-balloon.svg)](/assets/img/squeezing-the-balloon.svg)
+[![Squeezing the balloon across three stages: before coding agents pressure bulges in engineering; squeezing engineering narrow with coding agents forces the bulge into SMEs, ops, and verification; moving with the constraint releases the pressure into one narrow subassembly at a time across a shared executable surface.](/assets/img/squeezing-the-balloon.svg)](/assets/img/squeezing-the-balloon.svg)
 
 ## One subassembly at a time
 
