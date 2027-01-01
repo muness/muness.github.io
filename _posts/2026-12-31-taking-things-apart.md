@@ -159,7 +159,7 @@ Do not ask every question on a typo fix or a routine endpoint. Pick the one that
 
 ## Why this matters - more than ever
 
-I left coding agents until the end on purpose. None of this depends on AI: Hayek, Alexander, Parnas, Sowell, Jackson, Scott, and Hickey laid out these constraints long before LLMs. The mechanics of coupling and invariants did not change. What changed is the cost of materializing a design and getting feedback on it—and with it, what counts as a good-enough fit for a given context.
+I left coding agents until the end on purpose. None of this depends on AI: Hayek, Alexander, Parnas, Sowell, Jackson, Scott, and Hickey laid out these constraints long before LLMs. The mechanics of coupling and invariants did not change. What changed is the cost of materializing a design and getting feedback on it, and with it what counts as a good-enough fit for a given context.[^moving-niche]
 
 Through software's history, materializing an architecture into running code took time. Under those economics, teams rarely got reps at *dimensional design*. You picked a familiar recipe, defended it because it was familiar or sunk cost, and lived with entanglements that came along with it. Testing competing decompositions against data and surprise requirements was a luxury teams rarely afforded.
 
@@ -194,3 +194,5 @@ I think part of what Hickey calls "the job of designing" is learning to notice w
 [^klein-cdm]: Gary A. Klein, Roberta Calderwood, and Donald MacGregor, "Critical Decision Method for Eliciting Knowledge," *IEEE Transactions on Systems, Man, and Cybernetics* 19, no. 3 (1989): 462–472; overview at [gary-klein.com/cdm](https://www.gary-klein.com/cdm).
 
 [^metamorphic]: Tsong Yueh Chen et al., ["Metamorphic Testing: A Review of Challenges and Opportunities"](https://dl.acm.org/doi/10.1145/3143561), *ACM Computing Surveys* 51, no. 1 (2018): Article 4.
+
+[^moving-niche]: For the companion look at how shifting niches, Alexander's misfits, and delayed selection change what counts as "well-made" software, see [Good Design Is a Moving Niche](/posts/good-design-is-a-moving-niche/).

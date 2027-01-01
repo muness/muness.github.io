@@ -82,7 +82,7 @@ Whenever you judge whether roughness is harmless or dangerous, ask:
 
 Daniel Dennett gives the right vocabulary for this split in *Darwin's Dangerous Idea*.[^dennett-ddi] Dennett separates **skyhooks** (imaginary standards suspended from above, outside history and selection) from **cranes** (mechanisms built up from below inside *Design Space*). Most traits in Design Space are local adaptations to a particular niche. A smaller set are **forced moves**, or *good tricks*, that the environment pushes every surviving lineage to rediscover, the way eyes evolved independently dozens of times.
 
-Treating packaged-app polish as a timeless standard of quality treats craft as a skyhook. Custom chrome, universal preference panes, and tidy CRUD screens for common utilities were adaptations to an environment where users could not build their own glue. **Forced moves** do not disappear when the environment shifts. If software moves money, enforces permissions, coordinates across people, or makes commitments to outside systems, the world still imposes hard invariants: idempotency, authentication, explicit ownership, audit trails, and checks at the boundary.
+Treating packaged-app polish as a timeless standard of quality treats craft as a skyhook. Custom chrome, universal preference panes, and tidy CRUD screens for common utilities were adaptations to an environment where users could not build their own glue. **Forced moves** do not disappear when the environment shifts. If software moves money, enforces permissions, coordinates across people, or makes commitments to outside systems, the world still imposes hard invariants: idempotency, authentication, explicit ownership, audit trails, and checks at the boundary.[^taking-apart]
 
 Dennett also borrows Karl Popper's line about the jump from blind Darwinian organisms to **Popperian creatures**: organisms that build internal models so that *"our hypotheses die in our stead."*[^dennett-ddi] Blind selection tests variants by letting bad ones die in the world. That is fine when the death is a broken parser on your own laptop. It is reckless when the death is a double-wired payment or silent data corruption handed to someone else.
 
@@ -147,5 +147,7 @@ I think a lot of the anxiety around "well-made software" comes from treating fit
 [^shibboleth]: On how calling work `AI slop` turns engineering judgment into a tribal marker instead of inspecting what failed and who owns it, see [AI as Shibboleth](/posts/ai-as-shibboleth/).
 
 [^dennett-ddi]: Daniel C. Dennett, *Darwin's Dangerous Idea: Evolution and the Meanings of Life* (Simon & Schuster, 1995), on *Design Space*, *skyhooks* versus *cranes*, *forced moves / good tricks*, and *Popperian creatures* (citing Karl Popper's remark on letting hypotheses die in our stead).
+
+[^taking-apart]: For how to separate accidental coupling from these necessary invariants and test them with counterfactuals before reality hits back, see [Taking Things Apart](/posts/taking-things-apart/).
 
 [^value-post]: On why the failures labeled "AI slop" usually start earlier, with bad framing, implicit assumptions, and missing boundaries, see [AI Changes What Counts as Value in Software Creation](/posts/ai-changes-what-counts-as-value-in-software-creation/).
