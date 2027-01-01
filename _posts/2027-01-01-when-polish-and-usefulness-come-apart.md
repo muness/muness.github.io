@@ -76,7 +76,7 @@ Watch what happens when you compare two rough, "AI-slopped" tools side by side.
 
 In a fast-feedback local niche, suppose you throw together a twenty-line script to pull starred receipts or convert a quarterly bank export for your accountant. You check the row count and totals against your statement, spot any mismatch immediately, and tweak or delete the script when you are done. Calling that script "slop" because it lacks a settings screen or polished error dialogs is **craft absolutism**. Demanding packaged-app polish there is solving a misfit nobody had.
 
-In a delayed-selection niche, cheap generation creates the opposite danger: *illusions of fit*. Before coding agents, building a fragile house of cards still took months of work, so reality usually knocked it over while it was small. Now a CEO can build a **skyscraper of cards** over a weekend—clean screens, happy-path demos, green badges—and inflict it on customers, developers, marketers, and support teams on Monday morning, while broken permissions, silent corruption, and unmaintainable coupling quietly wait weeks or months to fail.
+In a delayed-selection niche, cheap generation creates the opposite danger: *illusions of fit*. Before coding agents, building a fragile house of cards still took months of work, so reality usually knocked it over while it was small. Now a CEO can build a **skyscraper of cards** over a weekend—clean screens, happy-path demos, green badges—and inflict it on customers, developers, marketers, and support teams on Monday morning, while broken permissions, silent corruption, and unmaintainable coupling quietly wait weeks or months to fail.[^non-ergodic]
 
 Whenever you judge whether *slop* is harmless or dangerous, ask:
 
@@ -128,6 +128,8 @@ The craft that matters is learning to read the niche you are in, and knowing whi
 [^cambrian]: In paleobiology, the Cambrian explosion (~539–520 million years ago) marks the geologically rapid diversification of most major animal body plans (phyla) as shifting ecological and developmental constraints opened new regions of design space; see ["The Cambrian explosion"](https://www.cell.com/current-biology/fulltext/S0960-9822(15)00498-4), *Current Biology* (2015), and Dennett's discussion of the Cambrian Explosion and Burgess Shale body plans in *Darwin's Dangerous Idea* (1995).
 
 [^shibboleth]: On how calling work `AI slop` turns engineering judgment into a tribal marker instead of inspecting what failed and who owns it, see [AI as Shibboleth](/posts/ai-as-shibboleth/).
+
+[^non-ergodic]: On how cheap generation, the halo effect of polished artifacts, and non-ergodic path dependence accelerate premature commitment—and how readiness gates and generator-verifier loops counter them—see my December 2025 note on [Design in Practice: A Writeup](/posts/design-in-practice-writeup/) and [Knowledge Work Gets a Reboot](/posts/knowledge-work-gets-a-reboot/).
 
 [^dennett-ddi]: Daniel C. Dennett, *Darwin's Dangerous Idea: Evolution and the Meanings of Life* (Simon & Schuster, 1995), p. 75 on *skyhooks* versus *cranes*, pp. 128–129 on deep versus shallow *forced moves* in Design Space, and p. 375 on *Popperian creatures* (quoting Karl Popper).
 
