@@ -54,7 +54,7 @@
   <!-- Column headers -->
   <text x="248" y="42" text-anchor="middle" class="col-header">Product &amp; SMEs</text>
   <text x="564" y="42" text-anchor="middle" class="col-header">Engineering / Build</text>
-  <text x="922" y="42" text-anchor="middle" class="col-header">Verification, QA &amp; Ops</text>
+  <text x="922" y="42" text-anchor="middle" class="col-header">PR Review, SMEs &amp; Ops</text>
 
   <!-- Subtle column divider guides -->
   <line x1="396" y1="58" x2="396" y2="872" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 6"/>
@@ -79,12 +79,12 @@
   <text x="564" y="205" text-anchor="middle" class="lbl-warn-tag">OLD BOTTLENECK</text>
   <text x="564" y="228" text-anchor="middle" class="lbl-warn-sub">Weeks to turn rules into code</text>
 
-  <text x="922" y="201" text-anchor="middle" class="lbl-bold">QA &amp; Ops</text>
+  <text x="922" y="201" text-anchor="middle" class="lbl-bold">PR Review, QA &amp; Ops</text>
   <text x="922" y="222" text-anchor="middle" class="lbl-sub">Paced by slow trickle</text>
 
   <!-- ==================== ROW 2: SQUEEZING THE BALLOON ==================== -->
   <rect x="44" y="336" width="1112" height="318" rx="14" fill="#FFFBEB" fill-opacity="0.45" stroke="#D97706" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="7 6"/>
-  <text x="68" y="368" class="row-title">2. Squeezing the balloon: fast code pinches engineering and slams into verification &amp; ops</text>
+  <text x="68" y="368" class="row-title">2. Squeezing the balloon: fast code pinches engineering and slams into PR review, SMEs &amp; ops</text>
 
   <!-- Evenly spaced outward-normal tension marks around over-inflated right dome -->
   <g>
@@ -130,13 +130,13 @@
 
   <text x="544" y="405" text-anchor="middle" class="squeeze-bold">Squeezed by coding agents</text>
   <text x="544" y="424" text-anchor="middle" class="squeeze-sub">Code turns around in hours</text>
-  <text x="544" y="622" text-anchor="middle" class="squeeze-sub">Flood of plausible diffs pushed right</text>
+  <text x="544" y="622" text-anchor="middle" class="squeeze-sub">Flood of plausible PRs &amp; diffs pushed right</text>
 
-  <text x="932" y="480" text-anchor="middle" class="lbl-warn-bold">SMEs, Ops &amp; Verification</text>
+  <text x="932" y="480" text-anchor="middle" class="lbl-warn-bold">PR Review, SMEs &amp; Ops</text>
   <text x="932" y="503" text-anchor="middle" class="lbl-warn-tag">NEW BOTTLENECK</text>
-  <text x="932" y="528" text-anchor="middle" class="lbl-warn-sub">Drowning in ungraded queues</text>
-  <text x="932" y="549" text-anchor="middle" class="lbl-warn-sub">Cognitive overload · stalled delivery</text>
-  <text x="932" y="570" text-anchor="middle" class="lbl-warn-sub">Waiting on human truth</text>
+  <text x="932" y="528" text-anchor="middle" class="lbl-warn-sub">Senior engineers buried in PR diffs</text>
+  <text x="932" y="549" text-anchor="middle" class="lbl-warn-sub">Ungraded ops queues · cognitive overload</text>
+  <text x="932" y="570" text-anchor="middle" class="lbl-warn-sub">Stalled delivery</text>
 
   <!-- ==================== ROW 3: MOVING WITH THE CONSTRAINT ==================== -->
   <rect x="44" y="674" width="1112" height="196" rx="14" fill="#F0FDF4" fill-opacity="0.55" stroke="#15803D" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="7 6"/>
@@ -161,12 +161,12 @@
   <text x="248" y="812" text-anchor="middle" class="lbl-good-sub">Hora subassembly · plain facts</text>
 
   <text x="564" y="791" text-anchor="middle" class="lbl-good-bold">Shared executable surface</text>
-  <text x="564" y="812" text-anchor="middle" class="lbl-good-sub">Review UI · live-work capture · CESS</text>
+  <text x="564" y="812" text-anchor="middle" class="lbl-good-sub">Traces · review UI · live-work capture · CESS</text>
 
   <text x="922" y="791" text-anchor="middle" class="lbl-good-bold">Proven before slice 2</text>
-  <text x="922" y="812" text-anchor="middle" class="lbl-good-sub">Approved sketch + deterministic code</text>
+  <text x="922" y="812" text-anchor="middle" class="lbl-good-sub">Review invariants, not generated glue</text>
 
   <!-- Footer caption -->
   <text x="600" y="906" text-anchor="middle" class="caption">Goldratt's rule: an hour saved at a non-bottleneck is a mirage.</text>
-  <text x="600" y="928" text-anchor="middle" class="caption">Squeeze coding without shifting attention to discovery and verification, and the pressure just bulges onto the people who own truth.</text>
+  <text x="600" y="928" text-anchor="middle" class="caption">Squeeze coding without shifting attention to discovery and verification, and the pressure bulges onto senior reviewers and the people who own truth.</text>
 </svg>
