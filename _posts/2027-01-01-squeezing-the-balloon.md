@@ -17,7 +17,7 @@ Eliyahu Goldratt answered that question in *The Goal*.[^goldratt-1984] Every sys
 
 Pull-request review is the other side of that bulge, and it hits your senior engineers. Before coding agents, how fast a team could figure out and build a feature or change one paced the review queue. Staff and senior engineers spent part of their week reviewing human-paced changes and the rest shaping boundaries, untangling bugs, and mentoring. Now anyone can generate a pull request larger than a reviewer can hold in their head. Generated code looks right on a skim even when it breaks a business rule or edge case, so the reviewer still has to trace what the change does from scratch. Every hour senior engineers spend proofreading generated glue is an hour they cannot spend shaping system boundaries, writing tests that catch regressions, and leading domain conversations you want them leading.
 
-Software design processes assumed writing code was the slow step. Rich Hickey's *[Design in Practice](/posts/design-in-practice-writeup/)* puts `Describe → Diagnose → Delimit → Direction → Design` on paper before `Dev` starts because getting code wrong used to be expensive. Even in [late 2025](/posts/knowledge-work-gets-a-reboot/), the shift looked like cheaper planning and drafting while verification stayed hard and non-ergodic mistakes (where one bad call compounds along your path instead of averaging out across trials) still hurt. Now, writing code itself is cheap. Once coding stops being the constraint, the hard work is figuring out what the business needs, proving the software does it without burying people who know the answers, and holding onto the rules and tests after you throw the code away.
+Both bottlenecks appear because software design processes assumed writing code was the slow step. Rich Hickey's *[Design in Practice](/posts/design-in-practice-writeup/)* puts `Describe → Diagnose → Delimit → Direction → Design` on paper before `Dev` starts because getting code wrong used to be expensive. Even in [late 2025](/posts/knowledge-work-gets-a-reboot/), the shift looked like cheaper planning and drafting while verification stayed hard and non-ergodic mistakes (where one bad call compounds along your path instead of averaging out across trials) still hurt. Now, writing code itself is cheap. Once coding stops being the constraint, the hard work is figuring out what the business needs, proving the software does it without burying people who know the answers, and holding onto the rules and tests after you throw the code away.
 
 [![Squeezing the balloon across three stages: before coding agents pressure bulges in engineering; squeezing engineering with coding agents forces the bulge into PR review, SMEs, and ops; moving with the constraint releases the pressure into one subassembly at a time across a shared executable surface.](/assets/img/squeezing-the-balloon.svg)](/assets/img/squeezing-the-balloon.svg)
 
@@ -25,7 +25,7 @@ Software design processes assumed writing code was the slow step. Rich Hickey's 
 
 Teams stall right after coding gets cheap when they build breadth before verifying depth: on paper, turning internal specs into a batch of automated workflows at once looks like progress. In practice, you just handed a team who already have day jobs piles of ungraded records across half-finished operations and asked them to tell you what looks wrong.
 
-Even when the review harness works technically, that handoff breaks down. One operation gets attention. The rest sit untouched without test cases. Engineers drift onto other tickets while waiting, and what started as a partnership slips back into throwing work over a wall.
+Even when you build a review UI for ops, that handoff breaks down. One operation gets attention. The rest sit untouched without test cases. Engineers drift onto other tickets while waiting, and what started as a partnership slips back into throwing work over a wall.
 
 Herbert Simon explained why big-bang assemblies lose to staged ones in *"The Architecture of Complexity"* (1962) through the parable of watchmakers **Hora and Tempus**.[^simon-1962] Both make 1,000-part watches, and both get interrupted by customers calling on the phone.
 
@@ -37,9 +37,9 @@ Handing a batch of workflows to a domain expert with a day job, or dropping a di
 
 ## Speed up verification to match code generation
 
-When work stalls at a handoff, somebody will say, "engineering and product need to talk more". Usually they are already talking. What they lack is a shared surface where both sides can inspect failures.
+Working one subassembly at a time shrinks the pile, yet you still have to speed up verification itself. When work stalls at a handoff, somebody will say, "engineering and product need to talk more". Usually they are already talking. What they lack is a shared surface where both sides can inspect failures.
 
-Daniel Dennett's *Tower of Generate-and-Test* in *Darwin's Dangerous Idea* explains why.[^dennett-ddi] Darwinian organisms test variants by dying in the world; Popperian creatures simulate internally so hypotheses die in their stead; and **Gregorian creatures** take another leap: a *"Gregorian creature imports mind-tools from the (cultural) environment; these improve both the generators and the testers."* As Dennett puts it, *"Words and other mind-tools give a Gregorian creature an inner environment that permits it to construct ever more subtle move-generators and move-testers."*
+Daniel Dennett's *Tower of Generate-and-Test* in *Darwin's Dangerous Idea* shows the wider imbalance.[^dennett-ddi] Darwinian organisms test variants by dying in the world; Popperian creatures simulate internally so hypotheses die in their stead; and **Gregorian creatures** take another leap: a *"Gregorian creature imports mind-tools from the (cultural) environment; these improve both the generators and the testers."* As Dennett puts it, *"Words and other mind-tools give a Gregorian creature an inner environment that permits it to construct ever more subtle move-generators and move-testers."*
 
 Many teams speed up their **move-generator** with coding agents while leaving their **move-tester** unchanged. Closing that gap takes habits that scale verification:
 
@@ -52,7 +52,7 @@ Watch out for Sierra's stuck zone here too: a harness that hides edge cases and 
 
 ## Use - cheap - code to discover the problem, then simplify it
 
-Long-range roadmaps fail for a related reason: organizations extrapolate from past averages, and average task duration tells you very little about the distribution. Many tasks take less time than planned; a few take nearly forever. Coding agents stretch that spread even further, collapsing work that used to take months into days while the domain unknowns still stall. Locking a team to a roadmap commits everyone to building whatever sounded plausible during planning.
+Once coding gets cheap, long-range roadmaps break too. Organizations extrapolate from past averages, and average task duration tells you very little about the distribution. Many tasks take less time than planned; a few take nearly forever. Coding agents stretch that spread even further, collapsing work that used to take months into days while the domain unknowns still stall. Locking a team to a roadmap commits everyone to building whatever sounded plausible during planning.
 
 F. A. Hayek framed why planned answers fail under uncertainty in *"Competition as a Discovery Procedure"*: *"I propose to consider competition as a procedure for the discovery of such facts as, without resort to it, would not be known to anyone, or at least would not be utilized."*[^hayek-1978] You do not know which workflow pays off, which legacy assumptions are wrong, or where a model belongs until you run experiments against production records.
 
@@ -64,11 +64,11 @@ When you use cheap code to explore both the problem and the solution, the payoff
 
 ## "You are creating excess inventory, which is against the goal"
 
-This piece fits alongside [Taking Things Apart](/posts/taking-things-apart/) (internal boundaries and invariants) and [When Polish and Usefulness Come Apart](/posts/when-polish-and-usefulness-come-apart/) (how cheap software breaks market bundles and where delayed selection turns shortcuts into slop).
-
-This one is about what happens in your team once coding stops being the bottleneck. In *The Goal*, Goldratt warns that *"activating a non-bottleneck to its maximum is an act of maximum stupidity"*: push a non-bottleneck harder than the constraint can handle, and *"you are not increasing productivity. On the contrary, you are doing exactly the opposite."* You pile up excess inventory. In software, that inventory is unreviewed PRs and ungraded queues burying your senior engineers and operations staff.
+In *The Goal*, Goldratt warns that *"activating a non-bottleneck to its maximum is an act of maximum stupidity"*: push a non-bottleneck harder than the constraint can handle, and *"you are not increasing productivity. On the contrary, you are doing exactly the opposite."* You pile up excess inventory. In software, that inventory is unreviewed PRs and ungraded queues burying your senior engineers and operations staff.
 
 Before you spin up an agentic workflow, ask yourself: Where is finished work waiting? Who owns deciding whether output is right, and how much of their time do they have? What can we finish as one verified subassembly before starting another? And if we delete the generated code later, which facts, sketches, and checks survive?
+
+*This essay is a companion to [Taking Things Apart](/posts/taking-things-apart/) (internal boundaries and invariants) and [When Polish and Usefulness Come Apart](/posts/when-polish-and-usefulness-come-apart/) (how cheap software breaks market bundles and where delayed selection turns shortcuts into slop).*
 
 ## Sources and notes
 
