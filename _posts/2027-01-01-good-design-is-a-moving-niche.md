@@ -7,92 +7,128 @@ comments: true
 excerpt: "Fitness in evolution is not a quality score; it is a fit to a niche that moves in time and space. Software craft is running into the same ecological shift."
 ---
 
-A version of the same post has been turning up in developer feeds for months now. Independent app makers look at recent quarters of revenue and notice fewer people willing to pay for well-made software. There will always be people who appreciate thoughtful design, they say, and then ask the uncomfortable follow-up: will there be enough of them left to support independent developers making a living from apps?
+Every few weeks, a version of the same note turns up in developer feeds. Independent app makers look at recent quarters of revenue and notice fewer people willing to pay for well-made software. There will always be people who appreciate good design and a well-thought-out solution, they say, before asking the harder question: will those people still form a market large enough for independent developers to make a living from apps?
 
-Take those revenue figures at face value. Something real is squeezing small commercial apps, and dismissing it as whining misses what changed. The mistake is in the diagnosis that usually rides alongside the numbers: treating "well-made software" as an intrinsic property of the artifact that customers have suddenly stopped valuing. It is the same mistake people make about the word *fitness* in evolutionary biology—treating a match to a specific environment as a permanent score stamped onto the organism.
+Take those numbers at face value. Something real is squeezing small commercial apps, and waving it away misses what shifted. The trouble starts with the diagnosis that usually rides alongside the numbers: treating "well-made software" as a fixed quality stamped onto an artifact that customers have suddenly stopped valuing.
 
-## Good design is eliminating misfits, not hitting an ideal
+Nobody argues against good design. The confusion starts when software people poured real care into stops paying for itself, and everyone reaches for a story about declining taste. What actually makes a design "good," and why does a well-made tool stop fitting the world it was built for?
 
-When builders argue about craft, we talk as if "good design" sits on a single scale from sloppy to refined. Christopher Alexander pushed against that picture sixty years ago in *[Notes on the Synthesis of Form](https://muness.blogspot.com/2005/10/on-notes-on-synthesis-of-form.html)*.[^alexander-1964] For Alexander, design is not an abstract ideal inside an object. It is the **goodness of fit** between a **form** and the **context** it lives in.
+This essay is aimed at that question. Before we jump to coding agents and app economics, it helps to look at how architects and evolutionary biologists settled a nearly identical confusion long before LLMs existed.
 
-We are bad at writing down everything that makes a form "good," and surprisingly good at spotting **misfits**: the chair that digs into your back, the form that makes you retype an address you already pasted, the invoice tool that forces every client into one billing cycle. Alexander modeled those misfits as light bulbs wired together—turning one off can flip others on—and treated design as the messy, ongoing work of quieting the bulbs that stay lit. Herbert Simon gave that kind of search a name in economics and design: **satisficing**.[^simon-satisficing] You are not searching for a global optimum. You are finding something good enough for a particular context under real limits of time, attention, and cost.
+## Good design is a fit to a moving context
 
-Alexander also drew a distinction that matters directly to software right now. In an **unselfconscious** design process, the person living with the form repairs misfits directly and locally—patching a roof where it leaks, reshaping a tool handle until it stops blistering your hand. In a **selfconscious** process, a specialist sits apart from the context and designs one finished form in advance for many people to use.
+Before software architecture existed as a field, architects and economists mapped out why "good design" cannot sit on a single scale from sloppy to refined.
 
-For most of software's history, building anything decent was expensive enough to force almost all of it into the selfconscious model. An independent developer built one general-purpose app, polished it for an averaged customer, and sold it to thousands of people. Buyers bent their workflows around the app's opinions because building something tailored to their own desk was out of reach. When materializing software gets cheap, a lot of work moves back toward local repair. A rough script wired straight into your own files and habits can leave fewer misfits on your desk than a lovingly crafted app designed for someone else's average week.
+Christopher Alexander pushed back against that picture in *[Notes on the Synthesis of Form](https://muness.blogspot.com/2005/10/on-notes-on-synthesis-of-form.html)*.[^alexander-1964] For Alexander, design does not live inside the object by itself. It is the **goodness of fit** between a **form** and the **context** around it. We are bad at listing everything that makes a form "good," and immediately good at noticing **misfits**: the chair that digs into your back, the form that forces you to retype an address you just pasted, the billing app that assumes every client pays on the same schedule. Alexander pictured those misfits as light bulbs wired together so that switching one off can flip others on. Design is the ongoing work of quieting the bulbs that stay lit as the context keeps moving.
+
+Herbert Simon gave that kind of search a name in economics and design: **satisficing**.[^simon-satisficing] Under real limits of time, attention, and cost, you are not hunting for a global optimum. You are looking for a form that fits its context well enough to do the job.
+
+Alexander also separated two ways design happens. In an **unselfconscious** process, the person living with the form repairs misfits directly and locally, patching a roof where it leaks or shaving a tool handle until it stops raising blisters. In a **selfconscious** process, a specialist works apart from the context and designs one finished form in advance for many people to use.
+
+Woodworking makes the difference plain. A hand-planed walnut cabinet takes weeks to build and sits in a dining room for thirty years. A plywood jig screwed together in ten minutes holds one board at the exact angle you need for today's cuts, then goes into the scrap bin at five o'clock. Calling the jig "bad carpentry" because it lacks dovetails misses the context it was built to fit.
+
+For most of software's history, building anything usable was expensive enough to force almost all of it into the selfconscious model. An independent developer built one general-purpose app, polished it for an averaged customer, and sold it to thousands of people. Buyers bent their workflows around the app's opinions because making a local jig for their own desk cost too much.
 
 ## Fitness is a niche, not a score
 
-When people hear "survival of the fittest," they picture something stronger, faster, or better engineered. Biologists do not mean that. Fitness is strictly a relation between a form and a **niche**—and niches move across both time and space. Move the climate, change the predators, or alter the cost of food, and yesterday's marvel of adaptation becomes expensive dead weight.
+Evolutionary biology ran into the same misunderstanding around the word *fitness*. When people hear "survival of the fittest," they picture an organism that is stronger, sleeker, or better engineered. Biologists do not mean that. Fitness is strictly a relation between a form and a **niche**, and niches move across both time and space. Shift the climate, change the predators, or alter what food costs to reach, and yesterday's pinnacle of adaptation becomes expensive dead weight.
 
-Three ideas from evolutionary biology sharpen what is happening to software right now.
+Now let's walk through a familiar piece of software: a polished expense-and-receipt app built for solo operators. Sketch it on a product page and everything looks well-made. Clean typography, mobile sync, custom categories, cloud backup, tidy monthly charts.
 
-### The unit of selection is larger than the app
+Let's vary the context around the person using it:
 
-In *The Extended Phenotype*, Richard Dawkins argued that selection does not stop at an organism's skin.[^dawkins-extended] A beaver's dam and a caddisfly's stone house are built out of the surrounding environment, yet they are part of what gets selected for or against. What survives is the whole loop between organism and surroundings.
+- What if their receipts already land in one email label and their accountant wants one exact CSV layout four times a year?
+- What if the job takes twenty minutes a quarter and operates on files already sitting in a local folder?
+- What if the app keeps everything inside its own cloud database and category tree, so every export still requires ten minutes of column renaming?
+- What if another user needs live bank feeds, multi-currency rules, and audit logs across three bookkeepers?
 
-Software works the same way. Michael Jackson made the parallel point for systems engineering in *The World and the Machine*: the requirement lives in the world, not inside the machine.[^jackson-1995] The unit of selection is never the standalone app sitting in an App Store screenshot. It is the **extended phenotype** of the person doing the work—their local files, half-clean spreadsheets, browser tabs, scripts, calendar habits, and the teammates they hand artifacts to.
+Notice where those misfits sit. Almost none of them show up inside the app's own screenshots. They sit in the space *around* the app.
 
-A polished standalone app often fails at the boundary of that extended phenotype. It looks clean inside its own window while imposing friction everywhere it touches the rest of your day: proprietary storage, missing exports, rigid categories, another subscription to remember. Meanwhile, a plain local tool that reads the exact folder structure you already use and writes back a file your next step expects has a tight fit to the niche, even if no designer would put it in a portfolio.
+Richard Dawkins named this boundary for biology in *The Extended Phenotype*.[^dawkins-extended] Selection does not stop at an organism's skin. A beaver's dam and a caddisfly's stone house are built out of the surrounding environment, yet they are part of what gets selected for or against. Michael Jackson made the parallel point for software in *[The World and the Machine](https://users.ece.utexas.edu/~perry/education/SE-Intro/jackson-icse95.pdf)*: the requirement lives in the world, not inside the machine.[^jackson-1995] The unit of selection is never the standalone app in an App Store screenshot. It is the **extended phenotype** of the person doing the work: their local folders, half-clean spreadsheets, browser tabs, scripts, calendar habits, and the people they hand files to.
 
-### Cumulative survival beats elegance
+A polished standalone app often looks crisp inside its own window while adding friction at every edge where it meets the rest of your day. A plain local script that reads the exact folder you already use and writes the exact CSV your accountant expects has fewer misfits for that niche, even if nobody would put it in a design portfolio.
 
-In *The Blind Watchmaker*, Dawkins walked through how blind, step-by-step selection produces designs no engineer starting from a blank sheet would ever draw.[^dawkins-blind] The vertebrate eye is wired backward: the light-sensitive cells point away from the incoming light, with wiring routed across the front of the retina, forcing a blind spot where the optic nerve exits. That layout persists not because it is elegant, but because incremental evolution could not easily tear down the eye and rewire it from scratch while keeping the animal alive.
+Dawkins made a second point in *The Blind Watchmaker* that cuts straight through craft nostalgia.[^dawkins-blind] Cumulative local selection favors whatever survives *here and now*, not clean-sheet elegance. The vertebrate eye is wired backward: the light-sensitive cells point away from the incoming light, with wiring routed across the front of the retina and a blind spot where the optic nerve exits. That layout persists because incremental evolution cannot easily tear down an eye and rewire it from scratch while keeping the animal alive.
 
-Biology pays a brutal penalty for tearing things down and starting over. Until recently, software paid a heavy version of that penalty too—which is why teams defended durable, well-factored apps even after their original assumptions aged out. Coding agents change the economics of tearing down and rebuilding. For low-stakes, local jobs, you no longer have to amortize one careful architecture across five years and ten thousand customers. You can generate a rough tool for this month's workflow, notice what misfits show up on Tuesday, regenerate it on Wednesday, and throw it away when the job ends.[^delete-it]
+Biology pays a brutal penalty for starting over. Until recently, software paid a steep version of that penalty too, so teams amortized one durable, general-purpose app across years and thousands of users. When rebuilding a local tool gets cheap, you stop having to pay for ten years of durability on a three-week problem.[^delete-it]
 
-From inside the old niche, that looks like a collapse in standards. From inside the new niche, paying for ten years of durability on a three-week problem is the misfit.
+## So anything that works today is fine, right?
 
-### Skyhooks versus forced moves
+Ship rough scripts, forget craft, and let whatever survives win?
 
-None of this means craft disappears or that "anything goes." Daniel Dennett's *Darwin's Dangerous Idea* gives the right distinction.[^dennett-ddi] Dennett separates **skyhooks**—imaginary standards suspended from above, outside history and selection—from **cranes**, mechanisms built up from below inside what he calls *Design Space*. Within Design Space, most adaptations are local to a niche, while a smaller set are **forced moves** (or *good tricks*): solutions that the laws of the environment force every surviving lineage to rediscover, the way eyes evolved independently dozens of times.
+No. Forget aesthetic pride for a second. We use words like *well-made* and *slop* as if every piece of software lived in the same selection environment.[^shibboleth] It does not.
 
-Treating "well-made software" as a timeless aesthetic standard is treating craft as a skyhook. Many of the things indie developers poured care into—custom chrome, universal preference panes, hand-tuned CRUD flows for common personal utilities—were adaptations to an environment where users could not build their own glue. When the environment shifts, the niche stops rewarding them.
-
-**Forced moves** do not vanish when code gets cheap. If software moves money overnight, splits approval from execution, shares mutable state across teams, or makes commitments to external systems, the world still imposes hard invariants: idempotency, authenticated permissions, clear ownership, audit trails, and checks at the boundary. You can generate code ten times faster and still hit the exact same wall if you ignore a forced move.
-
-## Slop radar, craft absolutism, and delayed selection
-
-Once you look at software through niches instead of absolute quality scores, both halves of the current argument over "AI slop" look incomplete.[^shibboleth]
-
-Calling every rough, locally generated script "slop" is **craft absolutism**. It judges a one-off tool built for one person's immediate context by the standards of packaged software built for resale. If a twenty-line generated parser saves someone two hours on a messy CSV, gets checked against the totals, and gets deleted after lunch, the missing polish is not slop. Demanding packaged-app craftsmanship there is solving a misfit nobody had.
-
-The mirror mistake is far more dangerous: assuming that because something shipped fast and looks fine in a demo, it is "fit enough." That confuses **fast-feedback niches** with **delayed-selection niches**.[^value-post]
-
-| Dimension | Fast-feedback local niche | Delayed-selection shared niche |
+| Kind of niche | How to recognize it | What happens when a misfit slips through |
 | --- | --- | --- |
-| **Examples** | Personal file organizer, one-off data cleanup, local scratchpad tool | Payment rail, permissions model, shared data pipeline, customer-facing product |
-| **When misfits appear** | Immediately, while the builder is looking at the output | Weeks later, under edge cases, retries, scale, or handoffs |
-| **Who pays for a misfit** | The person who generated it, usually in minutes of rework | Customers, teammates, on-call engineers, or auditors |
-| **What counts as fit** | Solves today's job with low friction; easy to inspect, tweak, or delete | Enforces domain invariants explicitly; survives changing circumstances and handoffs |
-| **What real slop looks like** | Over-engineered abstraction for a trivial one-off task | Unverified generated code that passes a happy-path demo while hiding broken invariants |
+| **Fast-feedback local niche** | One person builds and runs the tool on their own data, sees the result immediately, and owns any cleanup. | You spot the misfit on the next run, fix it in minutes, or delete the script. |
+| **Delayed-selection shared niche** | Output crosses time, teams, accounts, or external systems, and failures hide behind happy paths. | The tool looks fine in a demo while reality sends the bill weeks later to customers, teammates, or auditors. |
 
-In *Darwin's Dangerous Idea*, Dennett borrows Karl Popper's line about the jump from blind Darwinian organisms to **Popperian creatures**: organisms that build internal models so that *"our hypotheses die in our stead."*[^dennett-ddi] Blind selection tests variants by letting the bad ones die in the world. That is tolerable when the "death" is a broken personal script on your laptop. It is unacceptable when the death is a double-wired vendor payment, a silent data corruption, or an unmaintainable tangle handed to the next team.
+Watch what happens when you compare two rough tools side by side.
 
-That gives a sharper definition of **slop** than "looks AI-generated" or "lacks polish": **slop is unexamined misfit, especially where selection pressure arrives late or lands on someone else.** When code generation is cheap, it becomes trivial to manufacture *illusions of fit*—software that looks alive in a screenshot or passes a shallow demo because nobody ran the checks that expose where reality will break it.
+First, suppose you throw together a twenty-line script to turn your quarterly bank export into your accountant's CSV columns. You check the row count and totals against your bank statement, email the file, and delete the script after lunch. Calling that script "slop" because it lacks a settings screen or polished error dialogs is **craft absolutism**. Demanding packaged-app polish there is solving a misfit nobody had.
 
-## Where "well-made" still has a paying niche
+Now suppose a team throws together an expense-approval tool for a forty-person company over a weekend. Look at how it behaves on Friday afternoon:
 
-Back to the indie developer's practical question: if fewer people will pay for polished general-purpose apps, where does serious craft still command a market?
+- The upload form accepts receipts cleanly.
+- Managers click "Approve" and see a green badge.
+- The export produces a ledger file that opens in Excel.
+- Everyone in the demo nods and ships it on Monday.
 
-Not by scolding users for having worse taste, and not by competing head-on with a weekend prompt on thin CRUD utilities whose main moat used to be "writing this yourself takes three months." Look instead at where cheap generation *increases* the cost of misfits or makes good fit harder to assemble alone:
+Every screen looked alive. Nothing crashed. Over the next two months, retried webhooks double-post reimbursements, an unauthenticated route leaks payroll notes, and a quiet schema tweak drops tax codes until quarter-end close.
 
-- **High-consequence invariants where buyers do not want to own the risk.** Accounting, payments, security, backups, privacy, regulated workflows, and multi-party coordination all sit in delayed-selection niches. Generating code that looks like a billing system is cheap. Owning the edge cases, reconciliation, liability, and ongoing verification when bank APIs or tax rules shift is not. People pay so they do not have to carry that selection pressure themselves.
-- **Hard-won problem framing.** A user can only prompt their way to a local fix for misfits they already recognize. In gnarly domains—audio engineering, financial modeling, clinical scheduling, developer diagnostics—half the craft is knowing *which* misfits matter before the user hits them, and encoding those distinctions into a model that makes hard decisions visible. What buyers pay for there is not UI polish; it is accumulated domain judgment.
-- **Extended-phenotype tools built to compose.** Apps that insist on being closed worlds now compete directly with users' own agents and scripts. Tools built around plain files, inspectable formats, clean CLIs, stable APIs, and predictable boundaries become *more* valuable when users generate their own glue, because they slot straight into the user's extended phenotype instead of fighting it.
+Whenever you judge whether roughness is harmless or dangerous, ask:
 
-What looks like the market rejecting good design is the market unbundling it. Craft that existed mainly to compensate for the old cost of writing code is losing its niche. Craft that carries real invariants, surfaces non-obvious misfits, or composes cleanly with the world around it is moving into a sharper one.
+> **When a misfit slips into this software, how fast does reality hit back, and who pays the bill?**
 
-## Four questions for misfit radar
+Daniel Dennett gives the right vocabulary for this split in *Darwin's Dangerous Idea*.[^dennett-ddi] Dennett separates **skyhooks** (imaginary standards suspended from above, outside history and selection) from **cranes** (mechanisms built up from below inside *Design Space*). Most traits in Design Space are local adaptations to a particular niche. A smaller set are **forced moves**, or *good tricks*, that the environment pushes every surviving lineage to rediscover, the way eyes evolved independently dozens of times.
 
-Before you invest weeks polishing an artifact—or dismiss someone else's rough tool as slop—check the niche it actually lives in:
+Treating packaged-app polish as a timeless standard of quality treats craft as a skyhook. Custom chrome, universal preference panes, and tidy CRUD screens for common utilities were adaptations to an environment where users could not build their own glue. **Forced moves** do not disappear when the environment shifts. If software moves money, enforces permissions, coordinates across people, or makes commitments to outside systems, the world still imposes hard invariants: idempotency, authentication, explicit ownership, audit trails, and checks at the boundary.
 
-1. **What is the niche in time and space?** Is this built for one person's afternoon, a team's quarterly process, or ten thousand strangers over five years?
-2. **Where is the extended phenotype?** What files, tools, handoffs, and human habits outside the software decide whether it actually fits?
-3. **When does selection pressure hit, and who pays the bill?** If this fails, do you see it on the next run, or does a customer discover it three months later?
-4. **Is this a forced move or a stranded habit?** Are you protecting an invariant the domain will punish you for breaking, or polishing a trait the environment stopped rewarding?
+Dennett also borrows Karl Popper's line about the jump from blind Darwinian organisms to **Popperian creatures**: organisms that build internal models so that *"our hypotheses die in our stead."*[^dennett-ddi] Blind selection tests variants by letting bad ones die in the world. That is fine when the death is a broken parser on your own laptop. It is reckless when the death is a double-wired payment or silent data corruption handed to someone else.
 
-If an app or workflow stops paying off, the first question is rarely whether people stopped caring about craft. Ask what changed in the niche, which misfits still hurt, and whether you are defending an invariant or an old habit.
+That sharpens what **slop** actually is. Slop is not "looks rough" or "lacks polish." **Slop is unexamined misfit, especially where selection pressure arrives late or lands on someone else.**[^value-post]
+
+## Where craft still has a paying niche
+
+Great theory. Does any of that pay the rent if users can assemble their own tools in an afternoon?
+
+Fair enough. When developers talk about "well-made software" losing its market, they bundle very different kinds of craft together. Let's tease them apart:
+
+- **Polish that compensated for high build cost.** Thin CRUD apps, personal utilities, and feature-averaged wrappers whose main moat was "writing this yourself takes three months." That niche is genuinely shrinking, and scolding buyers about taste will not bring it back.
+- **High-consequence invariants buyers do not want to own.** Accounting, payments, security, backups, privacy, regulated workflows, and multi-party coordination all sit in delayed-selection niches. Building something that looks like a billing system is getting cheaper every year. Carrying the edge cases, reconciliation, liability, and ongoing checks when bank APIs or tax rules change is not. Buyers pay so they do not have to absorb that selection pressure themselves.
+- **Hard-won problem framing.** A user can only build a local fix for misfits they already know how to name. In gnarly domains (audio routing, financial modeling, clinical scheduling, diagnostics), half the craft is knowing *which* misfits matter before the user hits them and encoding those distinctions into a model that makes hard calls legible. What people pay for there is accumulated domain judgment, not chrome.
+- **Tools shaped for the user's extended phenotype.** Apps that lock data inside closed worlds now compete head-on with users' own scripts and workflows. Tools built around plain files, inspectable formats, clean CLIs, stable APIs, and predictable boundaries become *more* valuable when users assemble their own glue, because they slot into the user's environment instead of fighting it.
+
+Inspect any craft investment from the niche's point of view:
+
+> **Are you protecting an invariant the domain punishes people for breaking, or polishing a trait the niche stopped rewarding?**
+
+The takeaway? What looks like the market rejecting good design is the market unbundling it. Craft that existed mainly to offset the old cost of building software is losing ground. Craft that carries delayed-selection risk, surfaces non-obvious misfits, or composes cleanly with the world around it is stepping into a clearer niche.
+
+## A misfit radar
+
+Whenever you are deciding how much craft to put into software, or tempted to dismiss someone else's rough tool as slop, you need questions to reach for.
+
+| Question | How to ask it | What it exposes | Trap it catches |
+| --- | --- | --- | --- |
+| **Niche scope** | Is this for one person this week, a team this quarter, or ten thousand strangers over five years? | Expected lifespan and who has to live with the form. | Building packaged-app durability for a disposable jig, or vice versa. |
+| **Extended phenotype** | What files, workflows, exports, and handoffs outside the window decide whether this works? | Where the real unit of selection lives. | Polishing the app interior while imposing friction at every boundary. |
+| **Selection delay** | If a misfit slips through, do I see it on this run or does someone else discover it months later? | Fast-feedback versus delayed-selection risk. | Treating a smooth demo as proof of fitness in a high-consequence domain. |
+| **Risk owner** | Who pays when circumstances shift: the builder, the user, or a third party? | Whether accountability stays with the person making the trade-off. | Offloading maintenance and failure cost onto teammates or customers. |
+| **Forced move vs. habit** | Strip away familiar polish: which invariants still break if dropped? | Domain constraints versus stranded craft habits. | Defending skyhook aesthetics while missing real boundaries. |
+| **Rebuild cost** | What happens if we keep this plain today and regenerate it when the context moves? | Whether upfront durability is earning its keep. | Paying biological-style path-dependency costs on software that could be rebuilt. |
+
+Do not run every question on a throwaway shell script. Pick the one that separates a harmless rough edge from a delayed bill. Remember the limit of doing this from a product spec or a screenshot: you rarely discover the real misfits in the abstract. You find them by watching people work in their actual environment, where their local files, workarounds, and habits collide with the tool.
+
+## Why this matters - more than ever
+
+I left coding agents until the end on purpose. None of this depends on AI: Alexander, Simon, Dawkins, Jackson, and Dennett laid out these constraints long before LLMs. Fitness in software was always relative to a niche. What changed is how fast the niche just moved.
+
+Through most of software's history, materializing a working tool took weeks or months. Under those economics, selfconscious specialist apps held a wide, forgiving niche. Users lived with misfits at the edges because building local alternatives cost too much, and teams treated packaged polish as synonymous with good design.
+
+Coding agents drop materialization cost, and both sides of the ecological shift show up at once. On the local side, users can build throwaway jigs wired straight into their extended phenotype instead of renting an averaged app. On the shared side, cheap generation makes it easy to manufacture *illusions of fit* in delayed-selection domains, shipping software that passes a Friday demo while hiding broken invariants that will not fail until weeks later.
+
+I think a lot of the anxiety around "well-made software" comes from treating fitness as something you stamp onto a product once and hope the market keeps rewarding. Fitness never worked that way. The craft that holds up is learning to read the niche you are actually in, and knowing which misfits are cheap to live with and which ones will eventually send a bill.
 
 ## Sources and notes
 
@@ -108,8 +144,8 @@ If an app or workflow stops paying off, the first question is rarely whether peo
 
 [^delete-it]: On keeping the decisions, invariants, and checks while treating code itself as disposable when circumstances shift, see [Delete It!](/posts/delete-the-code-keep-what-we-learned/).
 
-[^dennett-ddi]: Daniel C. Dennett, *Darwin's Dangerous Idea: Evolution and the Meanings of Life* (Simon & Schuster, 1995), on *Design Space*, *skyhooks* versus *cranes*, *forced moves / good tricks*, and *Popperian creatures* (citing Karl Popper's remark on letting hypotheses die in our stead).
-
 [^shibboleth]: On how calling work `AI slop` turns engineering judgment into a tribal marker instead of inspecting what failed and who owns it, see [AI as Shibboleth](/posts/ai-as-shibboleth/).
 
-[^value-post]: On why the failures labeled "AI slop" usually start earlier—with bad framing, implicit assumptions, and missing boundaries—see [AI Changes What Counts as Value in Software Creation](/posts/ai-changes-what-counts-as-value-in-software-creation/).
+[^dennett-ddi]: Daniel C. Dennett, *Darwin's Dangerous Idea: Evolution and the Meanings of Life* (Simon & Schuster, 1995), on *Design Space*, *skyhooks* versus *cranes*, *forced moves / good tricks*, and *Popperian creatures* (citing Karl Popper's remark on letting hypotheses die in our stead).
+
+[^value-post]: On why the failures labeled "AI slop" usually start earlier, with bad framing, implicit assumptions, and missing boundaries, see [AI Changes What Counts as Value in Software Creation](/posts/ai-changes-what-counts-as-value-in-software-creation/).
