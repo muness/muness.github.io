@@ -129,7 +129,7 @@ The craft that matters is learning to read the niche you are in, and knowing whi
 
 [^shibboleth]: On how calling work `AI slop` turns engineering judgment into a tribal marker instead of inspecting what failed and who owns it, see [AI as Shibboleth](/posts/ai-as-shibboleth/).
 
-[^non-ergodic]: On how cheap generation, the halo effect of polished artifacts, and non-ergodic path dependence accelerate premature commitment—and how readiness gates and generator-verifier loops counter them—see my December 2025 note on [Design in Practice: A Writeup](/posts/design-in-practice-writeup/) and [Knowledge Work Gets a Reboot](/posts/knowledge-work-gets-a-reboot/).
+[^non-ergodic]: On how cheap generation, the halo effect of polished artifacts, and non-ergodic path dependence accelerate premature commitment—and how teams move with the shifted bottleneck once code gets cheap—see [Squeezing the Balloon](/posts/squeezing-the-balloon/), my December 2025 note on [Design in Practice: A Writeup](/posts/design-in-practice-writeup/), and [Knowledge Work Gets a Reboot](/posts/knowledge-work-gets-a-reboot/).
 
 [^dennett-ddi]: Daniel C. Dennett, *Darwin's Dangerous Idea: Evolution and the Meanings of Life* (Simon & Schuster, 1995), p. 75 on *skyhooks* versus *cranes*, pp. 128–129 on deep versus shallow *forced moves* in Design Space, and p. 375 on *Popperian creatures* (quoting Karl Popper).
 
