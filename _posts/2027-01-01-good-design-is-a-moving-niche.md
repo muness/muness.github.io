@@ -103,7 +103,7 @@ Inspect any craft investment from the niche's point of view:
 
 > **Are you protecting an invariant the domain punishes people for breaking, or polishing a trait the niche stopped rewarding?**
 
-The takeaway? What looks like the market rejecting good design is the market unbundling it. Craft that existed mainly to offset the old cost of building software is losing ground. Craft that carries delayed-selection risk, surfaces non-obvious misfits, or composes cleanly with the world around it is stepping into a clearer niche.
+The takeaway? What looks like the market rejecting good design is the market unbundling it, breaking the iPhone-era bundling of polish with usefulness. Craft that existed mainly to offset the old cost of building software is losing ground. Craft that carries delayed-selection risk, surfaces non-obvious misfits, or composes cleanly with the world around it is stepping into a clearer niche.
 
 ## A misfit radar
 
