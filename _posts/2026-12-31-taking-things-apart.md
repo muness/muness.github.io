@@ -4,7 +4,7 @@ date: 2026-12-31 12:00:00 -0500
 author: muness
 toc: true
 comments: true
-excerpt: "Rich Hickey showed how to tell simple from easy, but left open how to spot what belongs apart. Grounded in the local, temporal nature of knowledge, counterfactuals help you find what varies independently, what must stay coupled, and which futures are worth paying for."
+excerpt: "Rich Hickey showed how to tell simple from easy, but left open how to spot what belongs apart. Grounded in the local, time-bound nature of knowledge, counterfactuals help you find what varies independently, what must stay coupled, and which futures are worth paying for."
 ---
 
 In [*Simple Made Easy*](https://www.infoq.com/presentations/Simple-Made-Easy/), Rich Hickey separates *simple* (not braided together) from *easy* (nearby, familiar), and argues for building software from untangled parts: values, functions, queues, data, and declarative rules.
@@ -21,7 +21,7 @@ Nobody leaves *Simple Made Easy* arguing for complecting state, identity, and ti
 
 This essay is aimed at that question. Before we jump to code, we'll explore why taking systems apart is difficult. The obstacle starts with a fact about knowledge.
 
-## Actionable knowledge is local and temporal
+## Actionable knowledge is local and time-bound
 
 Before software architecture existed as a field, economists and social scientists mapped out the constraint software designers keep rediscovering.
 
@@ -49,7 +49,7 @@ That is the difference between following a fixed recipe and understanding how th
 
 Software work runs on recipes, and inside a stable domain they work well. Recipes fail when constraints interact in ways the template never saw, when legacy pieces have to be recomposed, or when economics shift under precedents. Using the familiar pattern feels *easy* (near at hand) while introducing coupling the recipe assumed.
 
-If you cannot rely on a taxonomy or a frozen recipe, how do you discover the problem's dimensions? You perturb a mechanism and watch where things come apart.
+If you cannot rely on a fixed checklist or a frozen recipe, how do you discover the problem's dimensions? You change one piece of the situation and watch where things come apart.
 
 ## Taking things apart by varying a circumstance
 
@@ -59,8 +59,8 @@ Let's mix things up...
 
 - What if someone pauses the music using a controller in another room? Now the button is not the - only - command source, so the display cannot flip whenever the button clicks.
 - What if you press pause and the player ignores the request or times out? Now issuing a command and observing playback state separate.
-- What if playback stops on the player while the display stays stuck on "Playing"? Playback state and controller presentation diverge.
-- What if a backend pushes live events while another answers polls? Transport and observation cadence vary independently of the playback model.
+- What if playback stops on the player while the display stays stuck on "Playing"? What the player is doing and what the screen shows come apart.
+- What if a backend pushes live events while another answers polls? How updates arrive and how often you check are separate from playback itself.
 
 None of those boundaries came from a textbook. You took things that happen together (button press, command delivery, playback change, screen update) and imagined circumstances where some happen without the others.[^hifi-note] Each divergence exposed a strand braided into a story, and turned Hickey's *"I don't know; I don't want to know"* into a question you can ask of any design.
 
@@ -90,13 +90,13 @@ Walk every box in that diagram:
 
 Every component passed its tests. Nothing crashed. Yet the system can wire money to an account the manager never approved, for a vendor on hold, not once but twice.
 
-[![Decoupling in time removes guarantees you got for free. Approval hides temporal obligations and a boundary to the world.](/assets/img/temporal-coupling-split.svg)](/assets/img/temporal-coupling-split.svg)
+[![Decoupling in time removes guarantees you got for free. Approval hides obligations across time and a boundary to the world.](/assets/img/temporal-coupling-split.svg)](/assets/img/temporal-coupling-split.svg)
 
 Hiding inside *approval* were relationships to time:
 
-- **What must stay fixed.** Is the worker paying the amount and destination the manager approved? Passing a mutable invoice ID and re-reading it later turns an approval into a blank check.
-- **What must be rechecked.** Even an immutable copy of the approved payment can become invalid overnight. If the vendor went on hold or the manager's signing authority changed before execution, yesterday's approval no longer authorizes today's transfer.
-- **What must be remembered across attempts.** A timeout is ambiguous: the transfer may have cleared before the response got lost. Approval does not authorize a repeat transfer unless execution reconciles or deduplicates the effect.
+- **What must stay fixed.** Is the worker paying the amount and destination the manager approved? Passing an editable invoice ID and re-reading it later turns an approval into a blank check.
+- **What must be rechecked.** Even a locked copy of the approved payment can become invalid overnight. If the vendor went on hold or the manager's signing authority changed before execution, yesterday's approval no longer authorizes today's transfer.
+- **What must be remembered across attempts.** A timeout is ambiguous: the transfer may have cleared before the response got lost. Approval does not authorize a repeat transfer unless execution checks whether it already ran so the wire cannot go out twice.
 
 If you freeze the whole record at approval time, you protect the amount and destination, but you miss that the vendor was put on hold overnight. If you re-read the live record at execution time, you catch the hold, but you also pick up edits the manager never approved. When a person clicks "pay" and the transfer happens immediately, approval and execution share the same moment, so nothing can change in between. Separating them in time opens a window where other events cross the path.
 
@@ -106,9 +106,9 @@ Whenever you pull a coupled system apart, ask:
 
 > **What properties were we getting for free from proximity in time or place?**
 
-Moving from synchronous calls to queues breaks assumptions about freshness. Moving from an in-process call to distributed workers breaks assumptions about ordering and deduplication. Moving from a person clicking "pay" to a worker acting later breaks assumptions about scope: the check shifts from "can this worker initiate payments?" to "can *this invocation* execute *this approved payment* under *current* holds?"
+Moving from immediate calls to queues breaks assumptions about freshness. Moving from one process to background workers breaks assumptions about ordering and duplicate runs. Moving from a person clicking "pay" to a worker acting later breaks assumptions about scope: the check shifts from "can this worker initiate payments?" to "can *this run* execute *this approved payment* under *current* holds?"
 
-That brings Sowell's test onto your execution path: **where in the machine can the invalid outcome still be prevented, what authenticated knowledge exists there, and can a path go around it?** Drawing a box called "Policy Service" on a diagram enforces *nothing*. Enforcing it might just mean a database constraint or a check in the code that sends the wire, not a separate service.
+That brings Sowell's test straight into your running code: **where in the machine can the invalid outcome still be prevented, what verified facts exist there, and can a path go around it?** Drawing a box called "Policy Service" on a diagram enforces *nothing*. Enforcing it might just mean a database constraint or a check in the code that sends the wire, not a separate service.
 
 Check the other side too: run a normal, unchanged payment through the same check. Blocking everything overnight is safe the way an unplugged server is safe. Good checks stop the bad cases without breaking the good ones.
 
@@ -118,7 +118,7 @@ The split shows up in data processing too. Pulling business rules out of a chain
 
 Every seam you draw also picks an abstraction, and an abstraction works by making things **indistinguishable**. That is how abstraction applies across domains. You strip away details about a hospital ward, a factory floor, and a software team before you see that they behave like queues, and suddenly you have legitimate questions for any manager pushing a team toward 100% utilization across those domains.
 
-The risk is throwing away a fact of time and place that changes the action. Go back to that scheduled payment. Suppose you nailed the checks inside your software: immutable approved payload, live hold check against your ledger, idempotent bank submission. Every check is green. Meanwhile, a buyer in another office paid the bill on a company card yesterday, or the receiving dock refused a shipment earlier today. The card charge has not settled; the warehouse note has not reached accounting.
+The risk is throwing away a fact of time and place that changes the action. Go back to that scheduled payment. Suppose you nailed the checks inside your software: a locked copy of the approved payment, a live hold check against your ledger, and an idempotent bank submission. Every check is green. Meanwhile, a buyer in another office paid the bill on a company card yesterday, or the receiving dock refused a shipment earlier today. The card charge has not settled; the warehouse note has not reached accounting.
 
 Michael Jackson named this boundary in *[The World and the Machine](https://users.ece.utexas.edu/~perry/education/SE-Intro/jackson-icse95.pdf)*: *"The requirement — that is, the problem — is in the world; the machine is the solution we construct."*[^jackson-1995] As he put it, *"Our customers want us to engineer effects in the world, not in the machine."* Put Jackson next to Hayek and the lesson is blunt: facts live in the world and reach your machine late, partially, and at a cost. Testing the machine harder cannot manufacture knowledge that never crossed the interface.
 
@@ -128,7 +128,7 @@ That gives you a test for any model:
 
 If you can, your model is blind to something that matters. Either bring that fact into the software, or admit the software cannot see it: put a person in the loop, make the action easy to undo, or promise less.
 
-Picking an abstraction does not only drop detail. It can **impose constraints the territory never required**. Putting an email into a folder forces mutual exclusion (each message gets an exclusive home), even though messages belong to overlapping contexts; tags remove a constraint the folder added.[^alexander-1965] Alexander called this trap *A City is Not a Tree*, and Scott's straight-row forests fail the same way: making a domain legible as a neat hierarchy strips out the overlapping local relationships that kept it resilient. A tagged execution event (tenant, workflow, cost center, timing) serves cost attribution, debugging, and capacity planning together, without forcing finance, operations, and engineering into a hierarchy.
+Picking an abstraction does not only drop detail. It can **impose constraints the territory never required**. Putting an email into a folder forces one bucket per item (each message gets a single home), even though messages belong to overlapping contexts; tags remove a constraint the folder added.[^alexander-1965] Alexander called this trap *A City is Not a Tree*, and Scott's straight-row forests fail the same way: making a domain legible as a neat hierarchy strips out the overlapping local relationships that kept it resilient. A tagged event (customer, workflow, budget, timing) serves billing, debugging, and capacity planning together, without forcing finance, operations, and engineering into a hierarchy.
 
 Inspect any abstraction from both sides: *what am I treating as equivalent that might not be?* and *what am I treating as inseparable that could vary independently?*
 
@@ -139,17 +139,17 @@ Isn't this upfront architecture? You want me to imagine overnight bank changes, 
 Fair enough. When people argue YAGNI, they bundle very different kinds of work together (from cheap thought experiments to expensive speculative code). Let's tease them apart:
 
 - **Imagining a change.** Nearly free.
-- **Tracing what that change would force you to change.** Still cheap, and it reveals things about *today's* seams. Imagining automated actions shows why per-invocation scope and attribution matter on *read-only* operations today.
-- **Preserving cheap, irreversible data.** Keeping raw event grain instead of folding it into pre-rolled daily totals lets someone ask questions later without building an analytics platform today.
+- **Tracing what that change would force you to change.** Still cheap, and it reveals things about *today's* seams. Imagining automated actions shows why per-action scope and knowing who triggered a call matter on *read-only* operations today.
+- **Preserving cheap, irreversible data.** Keeping raw event records instead of folding them into daily summaries lets someone ask questions later without building an analytics platform today.
 - **Building machinery for guessed futures now.** Expensive, brittle, and the central-planning mistake YAGNI warns against.
 
 Hayek's constraint cuts to the chase: since future knowledge of time and place does not exist today, **building workflows for tomorrow's presumed requirements is central planning.** Like Scott's planners, you end up locking code to a thin simplification of particulars you cannot know yet.
 
-The alternative is **generativity**: designing capabilities with explicit invariants so whomever holds *tomorrow's* local knowledge and *mētis* can compose what they need without asking the architect to have predicted every case.
+The alternative is **generativity**: designing capabilities with explicit rules that must hold so whomever holds *tomorrow's* local knowledge and *mētis* can compose what they need without asking the architect to have predicted every case.
 
-Test a design against a future that arrives, and against one that doesn't. Throw a change at it: what survives untouched, what recombines, and what breaks a guarantee? Then **cancel the future**: suppose none of those requirements come up. Inspect every service, queue, abstraction layer, and config flag you added. Which ones would you regret building and maintaining?
+Test a design against a future that arrives, and against one that doesn't. Throw a change at it: what survives untouched, what recombines, and what breaks a guarantee? Then **cancel the future**: suppose none of those requirements come up. Inspect every service, queue, extra layer, and config flag you added. Which ones would you regret building and maintaining?
 
-The takeaway? Keep proportionality intact. Generativity is relative to a problem space. A Turing-complete workflow language is generative, and building it to run jobs is self-inflicted harm. Keeping what you ship today plain and planning to rebuild if circumstances shift is often the right trade, provided you kept the raw data grain and decision provenance needed to rebuild.
+The takeaway? Keep proportionality intact. Generativity is relative to a problem space. A Turing-complete workflow language is generative, and building it to run jobs is self-inflicted harm. Keeping what you ship today plain and planning to rebuild if circumstances shift is often the right trade, provided you kept the raw event records and why decisions were made so you can rebuild.
 
 ## A counterfactual toolkit
 
@@ -157,25 +157,25 @@ Whenever a design feels tangled or detached from reality, you need questions to 
 
 | Question | How to ask it | What it exposes | Trap it catches |
 | --- | --- | --- | --- |
-| **Isolated variation** | What if X happens without Y, or from another entry point? | Bundled responsibilities (accidental coupling). | Treating a flow as an indivisible atom. |
-| **Joint and temporal variation** | What if X changes while Y is in flight, retries, or runs at scale? | Guarantees you got for free from proximity (necessary coupling). | Decoupling in time while dropping invariants. |
-| **Form swap** | Hold the problem fixed and sketch another shape: does this tie stay? | Domain invariants vs. artifacts of your design. | Mistaking your design's constraints for a law of nature. |
+| **Isolated variation** | What if X happens without Y, or from another entry point? | Bundled responsibilities (accidental coupling). | Treating a flow as a single unbreakable step. |
+| **Joint variation over time** | What if X changes while Y is in flight, retries, or runs at scale? | Guarantees you got for free from proximity (necessary coupling). | Decoupling in time while dropping guarantees. |
+| **Form swap** | Hold the problem fixed and sketch another shape: does this tie stay? | True rules of the problem vs. quirks of your design. | Mistaking your design's constraints for a law of nature. |
 | **Recombine** | If these parts vary independently, what possibilities have we overlooked? | Unseen combinations the same capabilities already support. | Stopping at the first familiar recipe. |
 | **Indistinguishable worlds** | Can situations look identical to the machine while needing different actions? | Dropped distinctions across the world/machine boundary. | Confusing passing internal checks with external truth. |
-| **Enforcement trace** | If every component succeeds locally, where can the failure be stopped anyway, and with what knowledge? | Whether an invariant is authenticated and enforced or named. | Whiteboard capability boxes with no runtime owner. |
+| **Enforcement trace** | If every component succeeds locally, where can the failure be stopped anyway, and with what knowledge? | Whether a guarantee is verified and enforced or merely named. | Whiteboard boxes with no code enforcing them. |
 | **Cancel the future** | What breaks if change Z is needed? What do we regret if Z never happens? | Generativity vs. central planning. | Paying for imaginary futures, or locking in irreversible loss. |
 
 Do not ask every question on a typo fix or a routine endpoint. Pick the one that could change what you build next. Remember the limit of doing this alone in a conference room: you cannot counterfactual your way into local knowledge you do not hold. Gary Klein's Critical Decision Method addresses that gap by interviewing practitioners about tough, non-routine cases rather than asking them to summarize their rules in the abstract. As Klein and his colleagues wrote, *"Incidents that are nonroutine or difficult are usually the richest source of data about the capabilities of highly skilled personnel,"* because experts *"rely on subtle perceptual cues and assessments of rapidly changing events that were not easily articulated."*[^klein-cdm] Walking through an actual hard call surfaces the *mētis*: the local cue that flipped their decision, a dimension you would never have invented from a whiteboard.
 
 ## Why this matters - more than ever
 
-I left coding agents until the end on purpose. None of this depends on AI: Hayek, Alexander, Parnas, Sowell, Jackson, Scott, and Hickey laid out these constraints long before LLMs. The mechanics of coupling and invariants did not change. What changed is the cost of materializing a design and getting feedback on it, and with it what counts as a good-enough fit for a given context.[^moving-niche]
+I left coding agents until the end on purpose. None of this depends on AI: Hayek, Alexander, Parnas, Sowell, Jackson, Scott, and Hickey laid out these constraints long before LLMs. The mechanics of coupling and hard guarantees did not change. What changed is the cost of turning a design into running code and getting feedback on it, and with it what counts as a good-enough fit for a given context.[^moving-niche]
 
-Through software's history, materializing an architecture into running code took time. Under those economics, teams rarely got reps at *dimensional design*. You picked a familiar recipe, defended it because it was familiar or sunk cost, and lived with entanglements that came along with it. Testing competing decompositions against data and surprise requirements was a luxury teams rarely afforded.
+Through software's history, turning an architecture into running code took time. Under those economics, teams rarely got reps at testing design boundaries. You picked a familiar recipe, defended it because it was familiar or sunk cost, and lived with entanglements that came along with it. Testing competing designs against data and surprise requirements was a luxury teams rarely afforded.
 
 Coding agents drop translation cost, and the risk shows up right away: *cheap generation without feedback and checks at the boundaries lets you manufacture illusions faster*. Unchecked, agents cross architectural seams unless you encode those boundaries as executable checks.
 
-What cheap materialization *does* give us is a lab for testing design boundaries. You can sketch competing solutions, have agents materialize them against data, hit them with a requirement withheld until after they run, and watch which bends versus which breaks. You can write metamorphic tests (varying an input along a dimension and checking what changes and what stays invariant) to turn counterfactuals into automated checks.[^metamorphic] Then you keep the invariants, the checks, and the counterexamples you learned, and delete the code you don't need.
+What cheap code *does* give us is a lab for testing design boundaries. You can sketch competing solutions, have agents build them against data, hit them with a requirement withheld until after they run, and watch which bends versus which breaks. You can write metamorphic tests (varying an input along one dimension and checking what changes and what stays fixed) to turn counterfactuals into automated checks.[^metamorphic] Then you keep the rules, the checks, and the counterexamples you learned, and delete the code you don't need.
 
 I think part of what Hickey calls "the job of designing" is learning to notice when two things happen together only because nobody's tried changing one of them. We can afford to try that a lot more often now.
 
