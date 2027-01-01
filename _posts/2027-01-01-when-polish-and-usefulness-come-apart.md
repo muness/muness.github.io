@@ -78,6 +78,8 @@ In a fast-feedback local niche, suppose you throw together a twenty-line script 
 
 In a delayed-selection niche, cheap generation creates the opposite danger: *illusions of fit*. Before coding agents, building a fragile house of cards still took months of work, so reality usually knocked it over while it was small. Now a CEO can build a **skyscraper of cards** over a weekend—clean screens, happy-path demos, green badges—and inflict it on customers, developers, marketers, and support teams on Monday morning, while broken permissions, silent corruption, and unmaintainable coupling quietly wait weeks or months to fail.[^non-ergodic]
 
+Part of why that illusion works is that surface polish used to be a **costly signal**. When software was expensive to build, a clean interface and tidy presentation correlated with effort, experience, and someone having worked through the hard cases underneath, because faking polish without doing that work was rarely worth the trouble. Cheap generation broke that correlation: form is now nearly free whether or not any coherent understanding sits behind it. As I wrote in [Knowledge Work Gets a Reboot](/posts/knowledge-work-gets-a-reboot/), people transfer credibility from form to substance, so polished software on weak foundations gets trusted, funded, and shipped faster than rough software ever did.
+
 Whenever you judge whether *slop* is harmless or dangerous, ask:
 
 > **When a misfit slips into this software, how fast does reality hit back, and who pays for it?**
