@@ -195,4 +195,4 @@ I think part of what Hickey calls "the job of designing" is learning to notice w
 
 [^metamorphic]: Tsong Yueh Chen et al., ["Metamorphic Testing: A Review of Challenges and Opportunities"](https://dl.acm.org/doi/10.1145/3143561), *ACM Computing Surveys* 51, no. 1 (2018): Article 4.
 
-[^moving-niche]: For the companion look at how shifting niches, Alexander's misfits, and delayed selection change what counts as "well-made" software, see [Good Design Is a Moving Niche](/posts/good-design-is-a-moving-niche/).
+[^moving-niche]: For the companion look at how shifting niches, Alexander's misfits, and delayed selection change what counts as "well-made" software, see [When Polish and Usefulness Come Apart](/posts/when-polish-and-usefulness-come-apart/).
