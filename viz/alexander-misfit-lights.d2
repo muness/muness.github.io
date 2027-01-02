@@ -1,0 +1,239 @@
+direction: right
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+  border-color: "#1E293B"
+  accent-color: "#64748B"
+  muted-color: "#94A3B8"
+  text-color: "#1E293B"
+  subtitle-color: "#64748B"
+  panel-fill: "#F8FAFC"
+  warn-stroke: "#9A3412"
+  warn-fill: "#FEF3C7"
+  ok-stroke: "#166534"
+  ok-fill: "#F0FDF4"
+}
+
+classes: {
+  panel: {
+    direction: right
+    style: {
+      stroke: ${muted-color}
+      stroke-width: 2
+      stroke-dash: 3
+      fill: ${panel-fill}
+      font-color: ${text-color}
+      font-size: 18
+      bold: true
+    }
+  }
+  cluster: {
+    direction: right
+    style: {
+      stroke: ${accent-color}
+      stroke-width: 1.5
+      stroke-dash: 3
+      fill: "#FFFFFF"
+      font-color: ${subtitle-color}
+      font-size: 14
+      bold: true
+    }
+  }
+  off: {
+    shape: circle
+    width: 42
+    height: 42
+    style: {
+      stroke: ${border-color}
+      stroke-width: 2
+      fill: "#FFFFFF"
+      font-color: ${subtitle-color}
+      font-size: 13
+    }
+  }
+  on: {
+    shape: circle
+    width: 42
+    height: 42
+    style: {
+      stroke: ${warn-stroke}
+      stroke-width: 2.5
+      fill: ${warn-fill}
+      font-color: ${warn-stroke}
+      font-size: 13
+      bold: true
+    }
+  }
+  settled: {
+    shape: circle
+    width: 42
+    height: 42
+    style: {
+      stroke: ${ok-stroke}
+      stroke-width: 2
+      fill: ${ok-fill}
+      font-color: ${ok-stroke}
+      font-size: 13
+    }
+  }
+  wire: {
+    style: {
+      stroke: ${accent-color}
+      stroke-width: 1.8
+    }
+  }
+  relight: {
+    style: {
+      stroke: ${warn-stroke}
+      stroke-width: 2
+      stroke-dash: 3
+    }
+  }
+  arrow: {
+    style: {
+      stroke: ${accent-color}
+      stroke-width: 2
+      font-color: ${subtitle-color}
+      font-size: 15
+    }
+  }
+  stat: {
+    width: 390
+    style: {
+      stroke: ${border-color}
+      stroke-width: 2
+      fill: "#FFFFFF"
+      font-color: ${text-color}
+      font-size: 16
+    }
+  }
+  stat-warn: {
+    width: 390
+    style: {
+      stroke: ${warn-stroke}
+      stroke-width: 2
+      fill: "#FFF7ED"
+      font-color: ${warn-stroke}
+      font-size: 16
+      bold: true
+    }
+  }
+  stat-ok: {
+    width: 390
+    style: {
+      stroke: ${ok-stroke}
+      stroke-width: 2
+      fill: ${ok-fill}
+      font-color: ${ok-stroke}
+      font-size: 16
+      bold: true
+    }
+  }
+  note: {
+    shape: text
+    style: {
+      font-color: ${subtitle-color}
+      font-size: 15
+      italic: true
+    }
+  }
+}
+
+uncoupled: "1. Uncoupled — 100 isolated lights" {
+  class: panel
+
+  board: "" {
+    style: {
+      stroke: transparent
+      fill: transparent
+    }
+    a1: "off" {class: settled}
+    a2: "off" {class: settled}
+    a3: "ON" {class: on}
+    a4: "off" {class: settled}
+    a1 -> a2: {style.stroke: transparent}
+    a3 -> a4: {style.stroke: transparent}
+  }
+
+  result: {
+    class: stat
+    label: "~2 seconds  (2¹ s)\nEach bulb settles alone.\nUnrealistic: real design decisions interact."
+  }
+
+  board -> result: {class: arrow; label: "converges in"}
+}
+
+coupled: "2. Fully coupled — 100 interconnected lights" {
+  class: panel
+
+  mesh: "" {
+    style: {
+      stroke: transparent
+      fill: transparent
+    }
+    b1: "ON" {class: on}
+    b2: "off" {class: off}
+    b3: "ON" {class: on}
+    b4: "off" {class: off}
+
+    b1 -- b2: {class: relight}
+    b1 -- b3: {class: relight}
+    b1 -- b4: {class: relight}
+    b2 -- b3: {class: relight}
+    b2 -- b4: {class: wire}
+    b3 -- b4: {class: relight}
+  }
+
+  result: {
+    class: stat-warn
+    label: "~10²² years  (2¹⁰⁰ s)\nAny lit bulb wakes the rest.\nOlder than the universe: never adapts."
+  }
+
+  mesh -> result: {class: arrow; label: "converges in"}
+}
+
+clustered: "3. Independent subsystems — 10 clusters of 10 lights" {
+  class: panel
+
+  subsystems: "" {
+    style: {
+      stroke: transparent
+      fill: transparent
+    }
+
+    s1: "Subsystem A (settled)" {
+      class: cluster
+      c1: "off" {class: settled}
+      c2: "off" {class: settled}
+      c3: "off" {class: settled}
+      c1 -- c2: {class: wire}
+      c1 -- c3: {class: wire}
+      c2 -- c3: {class: wire}
+    }
+
+    s2: "Subsystem B (adapting)" {
+      class: cluster
+      d1: "ON" {class: on}
+      d2: "off" {class: off}
+      d3: "ON" {class: on}
+      d1 -- d2: {class: relight}
+      d1 -- d3: {class: relight}
+      d2 -- d3: {class: relight}
+    }
+  }
+
+  result: {
+    class: stat-ok
+    label: "~15 minutes  (2¹⁰ s)\nClusters settle independently.\nContext shifts stay local."
+  }
+
+  subsystems -> result: {class: arrow; label: "converges in"}
+}
+
+caption: {
+  class: note
+  label: "Christopher Alexander, Notes on the Synthesis of Form (1964): ON = misfit, OFF = fit.\nEvery second, a lit bulb has a 50% chance to turn off; any dark bulb wired to a lit one has a 50% chance to flip back on."
+  near: bottom-center
+}

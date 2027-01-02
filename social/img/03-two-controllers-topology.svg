@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img">
+  <defs></defs>
+  <rect width="1080" height="1350" fill="#FFFFFF"/>
+  
+  <text x="64" y="84" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1.4" fill="#64748B">WHEN CODE GETS CHEAP · 3 / 6</text>
+  <text x="64" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-0.8" fill="#1F2937">Add a second controller</text>
+  <text x="64" y="210" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#475569">How one button click breaks into three concerns</text>
+
+  <!-- Panel 1: 1 controller -->
+  <rect x="64" y="256" width="952" height="238" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5"/>
+  <text x="96" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="0.8" fill="#475569">1 CONTROLLER — LOOKS LIKE ONE STEP</text>
+
+  <!-- Phone A box -->
+  <rect x="100" y="328" width="276" height="106" rx="14" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+  <text x="238" y="368" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1F2937">Phone A</text>
+  <rect x="148" y="384" width="180" height="34" rx="17" fill="#DCFCE7"/>
+  <text x="238" y="407" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#166534">UI: PAUSED</text>
+
+  <!-- Arrow -->
+  <line x1="384" y1="381" x2="634" y2="381" stroke="#1F2937" stroke-width="3"/>
+  <polygon points="628,371 648,381 628,391" fill="#1F2937"/>
+  <text x="514" y="366" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#475569">click Pause</text>
+
+  <!-- Player box -->
+  <rect x="656" y="328" width="320" height="106" rx="14" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+  <text x="816" y="368" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1F2937">Player</text>
+  <rect x="716" y="384" width="200" height="34" rx="17" fill="#DCFCE7"/>
+  <text x="816" y="407" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#166534">State: PAUSED</text>
+
+  <text x="96" y="472" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#64748B">One caller hides the seam between command, state, and display.</text>
+
+  <!-- Panel 2: Add Phone B -->
+  <rect x="64" y="520" width="952" height="378" rx="16" fill="#FFF7ED" stroke="#C2410C" stroke-width="3"/>
+  <text x="96" y="564" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="0.8" fill="#9A3412">ADD A SECOND CONTROLLER — STATE AND UI DIVERGE</text>
+
+  <!-- Phone A (stale!) -->
+  <rect x="100" y="594" width="308" height="122" rx="14" fill="#FFFFFF" stroke="#C2410C" stroke-width="3"/>
+  <text x="254" y="636" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2937">Phone A (kitchen)</text>
+  <rect x="148" y="654" width="212" height="38" rx="19" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="254" y="679" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#B91C1C">UI: PLAYING (!)</text>
+
+  <!-- Phone B (sends Pause) -->
+  <rect x="100" y="746" width="308" height="122" rx="14" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+  <text x="254" y="788" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2937">Phone B (living room)</text>
+  <rect x="158" y="806" width="192" height="38" rx="19" fill="#EFF5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="254" y="831" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#334155">sends Pause</text>
+
+  <!-- Solid arrow: Phone B -> Player -->
+  <path d="M 416 808 C 520 808, 534 756, 636 756" fill="none" stroke="#1F2937" stroke-width="3"/>
+  <polygon points="630,746 650,756 630,766" fill="#1F2937"/>
+  <text x="556" y="814" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#1F2937">Pause</text>
+
+  <!-- Dashed red arrow: Player -> Phone A (never notified) -->
+  <path d="M 650 694 C 556 694, 520 656, 424 656" fill="none" stroke="#DC2626" stroke-width="2.8" stroke-dasharray="8 7"/>
+  <polygon points="430,647 412,656 430,665" fill="#DC2626"/>
+  <text x="538" y="646" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#B91C1C">never told</text>
+
+  <!-- Player box -->
+  <rect x="656" y="648" width="320" height="164" rx="14" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+  <text x="816" y="694" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1F2937">Player</text>
+  <rect x="712" y="712" width="208" height="38" rx="19" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="816" y="737" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#92400E">State: PAUSED</text>
+  <text x="816" y="786" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#64748B">Phone A shows stale state</text>
+
+  <!-- Bottom 3 separate concerns -->
+  <text x="64" y="948" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8" fill="#64748B">THREE SEPARATE CONCERNS EXPOSED BY ONE EXTRA CALLER</text>
+
+  <rect x="64" y="968" width="298" height="136" rx="14" fill="#EFF5F9" stroke="#1F2937" stroke-width="2"/>
+  <text x="90" y="1016" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2937">1. Command</text>
+  <text x="90" y="1052" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#475569">Who asked to pause</text>
+  <text x="90" y="1080" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#475569">(and whether it arrived)</text>
+
+  <rect x="391" y="968" width="298" height="136" rx="14" fill="#EFF5F9" stroke="#1F2937" stroke-width="2"/>
+  <text x="417" y="1016" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2937">2. Player state</text>
+  <text x="417" y="1052" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#475569">Whether audio stopped</text>
+  <text x="417" y="1080" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#475569">inside the device</text>
+
+  <rect x="718" y="968" width="298" height="136" rx="14" fill="#EFF5F9" stroke="#1F2937" stroke-width="2"/>
+  <text x="744" y="1016" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2937">3. Controller UI</text>
+  <text x="744" y="1052" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#475569">What each screen shows</text>
+  <text x="744" y="1080" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#475569">as state changes</text>
+
+  <line x1="64" y1="1148" x2="1016" y2="1148" stroke="#1F2937" stroke-width="3"/>
+  <text x="64" y="1206" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1F2937">Vary one condition: a second caller, a delay, or a retry.</text>
+  <text x="64" y="1244" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1F2937">Whatever breaks was only held together by coincidence.</text>
+
+</svg>

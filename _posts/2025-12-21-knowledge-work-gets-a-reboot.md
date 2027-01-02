@@ -229,6 +229,8 @@ That is what it means to reboot knowledge work: cheaper exploration, stricter ga
 
 ## Go Deeper
 
+**2027 continuation:** [Squeezing the Balloon](/posts/squeezing-the-balloon/) picks up where this workflow hits engineering delivery once coding stops being the bottleneck and pressure lands on PR review, domain experts, and ops. [When Polish and Usefulness Come Apart](/posts/when-polish-and-usefulness-come-apart/) expands on why surface polish stops working as a costly signal once generation gets cheap.
+
 For the theoretical foundation behind verification and convergence testing, see Steve Hsu's [podcast on Generative AI in research](https://www.manifold1.com/episodes/theoretical-physics-with-generative-ai-101) and [paper on LLMs as research assistants](https://drive.google.com/file/d/16sxJuwsHoi-fvTFbri9Bu8B9bqA6lr1H/view).
 
 Two tools that support this workflow:
