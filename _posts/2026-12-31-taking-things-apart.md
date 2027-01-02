@@ -17,7 +17,7 @@ He offers starting points before moving on. Walk through *who, what, when, where
 
 > You have to start developing sensibilities around entanglement. You have to have entanglement radar. You want to look at some software and say, uh! ... You want to start seeing interconnections between things that could be independent.
 
-Nobody leaves *Simple Made Easy* arguing for complecting state, identity, and time. The trouble starts on your own project, when everything looks tangled and you have to decide what to separate. Nobody hands you a list of the strands before they got braided together. Hickey goes further in *[Design, Composition and Performance](https://www.infoq.com/presentations/design-composition-performance-keynote/)* and *[Design in Practice](/posts/design-in-practice-writeup/)*, yet a question remains: how do you actually figure out what belongs apart?[^hickey-talks]
+Nobody leaves *Simple Made Easy* arguing for complecting state, identity, and time. The trouble starts on your project, when everything looks tangled and you have to decide what to separate. Nobody hands you a list of the strands before they got braided together. Hickey goes further in *[Design, Composition and Performance](https://www.infoq.com/presentations/design-composition-performance-keynote/)* and *[Design in Practice](/posts/design-in-practice-writeup/)*, yet a question remains: how do you figure out what belongs apart?[^hickey-talks]
 
 This essay is aimed at that question. Before we jump to code, we'll explore why taking systems apart is difficult. The obstacle starts with a fact about knowledge.
 
@@ -27,19 +27,19 @@ Before software architecture existed as a field, economists and social scientist
 
 F. A. Hayek separated general knowledge from what he called *"the knowledge of the particular circumstances of time and place."*[^hayek-1945] General knowledge travels in books, specs, and diagrams. Particular knowledge does not. It sits scattered across the people and instruments touching reality now, and it expires as circumstances move. No planner possesses it up front; by the time you aggregate it into a report, the detail that made it actionable has been stripped away or gone stale.
 
-Thomas Sowell turned Hayek's observation into a lens for judging decision systems in *Knowledge and Decisions*.[^sowell-1980] *"The most basic of all decisions is who shall decide,"* he wrote. Put plainly: who holds the local knowledge, what does it cost to pass that knowledge to someone else, and what feedback confirms whether the decision worked?
+Thomas Sowell turned Hayek's observation into a lens for judging decision systems in *Knowledge and Decisions*.[^sowell-1980] *"The most basic of all decisions is who shall decide,"* he wrote. Who holds the local knowledge, what does it cost to pass that knowledge to someone else, and what feedback confirms whether the decision worked?
 
 James C. Scott showed what happens when planners ignore this in *Seeing Like a State*.[^scott-1998] To govern from a distance, a state makes messy reality *legible*: it replaces diverse forests with straight rows of timber, or organic neighborhoods with uniform grids. That simplification works on paper and fails on the ground because it wipes out *mētis*, what Scott defines as *"a wide array of practical skills and acquired intelligence in responding to a constantly changing natural and human environment."*
 
 Software design runs into the same trap.
 
-Top-down architecture is central planning: imposing legibility from above. You are grouping code by how it looks neat on an org chart, rather than by which parts actually push on each other when circumstances change.
+Top-down architecture is central planning: imposing legibility from above. You are grouping code by how it looks neat on an org chart, rather than by which parts push on each other when circumstances change.
 
-Christopher Alexander showed the math behind why that stalls adaptation in *[Notes on the Synthesis of Form](https://muness.blogspot.com/2005/10/on-notes-on-synthesis-of-form.html)*, where design is a satisficing search for *fit* between a form and a moving context.[^alexander-1964] To show why some designs adapt and others stall, Alexander imagined a board of a hundred light bulbs, one for each *misfit* variable: **on** means misfit, **off** means fit. Every second, any lit bulb has a 50-50 chance of turning off (representing an attempt to fix that misfit), while any dark bulb wired to a still-lit bulb has a 50-50 chance of flipping back on (fixing one problem breaks something coupled to it). Equilibrium is all hundred bulbs off at once. How long that takes depends entirely on how the bulbs are wired:
+Christopher Alexander showed the math behind why that stalls adaptation in *[Notes on the Synthesis of Form](https://muness.blogspot.com/2005/10/on-notes-on-synthesis-of-form.html)*, where design is an ongoing search for *fit* between a form and a moving context.[^alexander-1964] To show why some designs adapt and others stall, Alexander imagined a board of a hundred light bulbs, one for each *misfit* variable: **on** means misfit, **off** means fit. Every second, any lit bulb has a 50-50 chance of turning off (representing an attempt to fix that misfit), while any dark bulb wired to a still-lit bulb has a 50-50 chance of flipping back on (fixing one problem breaks something coupled to it). The board settles when all hundred bulbs are off at once. How long that takes depends on how the bulbs are wired:
 
-- **No connections at all (100 isolated lights):** once a bulb goes off, nothing can relight it. The board settles in roughly 2<sup>1</sup> seconds, or **about two seconds**. Clean on paper, impossible in any real design where decisions interact.
-- **Everything wired to everything (100 interconnected lights):** any lit bulb keeps waking dark ones back up, so all hundred have to switch off in the exact same second—roughly 2<sup>100</sup> seconds, or **about 10<sup>22</sup> years**, vastly longer than the age of the universe. As Alexander put it, *"For all intents and purposes the system will never adapt."*
-- **Ten independent subsystems of ten tightly connected lights:** inside each cluster, all ten still have to settle together, yet once a cluster goes dark, flashing bulbs in other clusters cannot wake it back up. The whole board settles in roughly 2<sup>10</sup> seconds, or **about fifteen minutes**.
+- **No connections (100 isolated lights):** once a bulb goes off, nothing can relight it. The board settles in roughly 2<sup>1</sup> seconds, or **about two seconds**. Clean on paper, impossible in any design where decisions interact.
+- **Everything wired to everything (100 interconnected lights):** any lit bulb keeps waking dark ones back up, so all hundred have to switch off in the same second—roughly 2<sup>100</sup> seconds, or **about 10<sup>22</sup> years**, longer than the age of the universe. As Alexander put it, *"For all intents and purposes the system will never adapt."*
+- **Ten independent subsystems of ten tightly connected lights:** inside each cluster, all ten still have to settle together, yet once a cluster goes dark, flashing bulbs in other clusters cannot wake it back up. The board settles in roughly 2<sup>10</sup> seconds, or **about fifteen minutes**.
 
 [![Alexander's 100 misfit lights: uncoupled lights settle in about 2 seconds, fully coupled lights take roughly 10^22 years, and 10 independent subsystems of 10 settle in about 15 minutes.](/assets/img/alexander-misfit-lights.svg)](/assets/img/alexander-misfit-lights.svg)
 
@@ -60,7 +60,7 @@ Let's mix things up...
 - What if someone pauses the music using a controller in another room? Now the button is not the - only - command source, so the display cannot flip whenever the button clicks.
 - What if you press pause and the player ignores the request or times out? Now issuing a command and observing playback state separate.
 - What if playback stops on the player while the display stays stuck on "Playing"? What the player is doing and what the screen shows come apart.
-- What if a backend pushes live events while another answers polls? How updates arrive and how often you check are separate from playback itself.
+- What if a backend pushes live events while another answers polls? How updates arrive and how often you check are separate from playback.
 
 None of those boundaries came from a textbook. You took things that happen together (button press, command delivery, playback change, screen update) and imagined circumstances where some happen without the others.[^hifi-note] Each divergence exposed a strand braided into a story, and turned Hickey's *"I don't know; I don't want to know"* into a question you can ask of any design.
 
@@ -70,7 +70,7 @@ Seeing things break together *today* does not prove they are coupled by the prob
 
 Split everything into its own service, put queues between them, and call it done?
 
-No. Forget the infrastructure cost for a second. We use *coupling* both for knots we tied by accident and for guarantees the system actually needs.
+No. Forget the infrastructure cost for a second. We use *coupling* both for knots we tied by accident and for guarantees the system needs.
 
 | Kind of coupling | How to recognize it | What happens when you remove it |
 |---|---|---|
@@ -98,7 +98,7 @@ Hiding inside *approval* were relationships to time:
 - **What must be rechecked.** Even a locked copy of the approved payment can become invalid overnight. If the vendor went on hold or the manager's signing authority changed before execution, yesterday's approval no longer authorizes today's transfer.
 - **What must be remembered across attempts.** A timeout is ambiguous: the transfer may have cleared before the response got lost. Approval does not authorize a repeat transfer unless execution checks whether it already ran so the wire cannot go out twice.
 
-If you freeze the whole record at approval time, you protect the amount and destination, but you miss that the vendor was put on hold overnight. If you re-read the live record at execution time, you catch the hold, but you also pick up edits the manager never approved. When a person clicks "pay" and the transfer happens immediately, approval and execution share the same moment, so nothing can change in between. Separating them in time opens a window where other events cross the path.
+If you freeze the record at approval time, you protect the amount and destination, but you miss that the vendor was put on hold overnight. If you re-read the live record at execution time, you catch the hold, but you also pick up edits the manager never approved. When a person clicks "pay" and the transfer happens immediately, approval and execution share the same moment, so nothing can change in between. Separating them in time opens a window where other events cross the path.
 
 [![When approval and execution happen together, nothing can change between them. Separating them in time opens a window where draft edits, vendor holds, and timeouts cross the path.](/assets/img/time-gap-worldlines.svg)](/assets/img/time-gap-worldlines.svg)
 
@@ -108,7 +108,7 @@ Whenever you pull a coupled system apart, ask:
 
 Moving from immediate calls to queues breaks assumptions about freshness. Moving from one process to background workers breaks assumptions about ordering and duplicate runs. Moving from a person clicking "pay" to a worker acting later breaks assumptions about scope: the check shifts from "can this worker initiate payments?" to "can *this run* execute *this approved payment* under *current* holds?"
 
-That brings Sowell's test straight into your running code: **where in the machine can the invalid outcome still be prevented, what verified facts exist there, and can a path go around it?** Drawing a box called "Policy Service" on a diagram enforces *nothing*. Enforcing it might just mean a database constraint or a check in the code that sends the wire, not a separate service.
+That brings Sowell's test into your running code: **where in the machine can the invalid outcome still be prevented, what verified facts exist there, and can a path go around it?** Drawing a box called "Policy Service" on a diagram enforces *nothing*. Enforcing it might mean a database constraint or a check in the code that sends the wire, not a separate service.
 
 Check the other side too: run a normal, unchanged payment through the same check. Blocking everything overnight is safe the way an unplugged server is safe. Good checks stop the bad cases without breaking the good ones.
 
@@ -136,7 +136,7 @@ Inspect any abstraction from both sides: *what am I treating as equivalent that 
 
 Isn't this upfront architecture? You want me to imagine overnight bank changes, warehouse disputes, and future integrations when we need to ship? I call YAGNI...
 
-Fair enough. When people argue YAGNI, they bundle very different kinds of work together (from cheap thought experiments to expensive speculative code). Let's tease them apart:
+Fair enough. When people argue YAGNI, they bundle different kinds of work together (from cheap thought experiments to expensive speculative code). Let's tease them apart:
 
 - **Imagining a change.** Nearly free.
 - **Tracing what that change would force you to change.** Still cheap, and it reveals things about *today's* seams. Imagining automated actions shows why per-action scope and knowing who triggered a call matter on *read-only* operations today.
@@ -162,7 +162,7 @@ Whenever a design feels tangled or detached from reality, you need questions to 
 | **Form swap** | Hold the problem fixed and sketch another shape: does this tie stay? | True rules of the problem vs. quirks of your design. | Mistaking your design's constraints for a law of nature. |
 | **Recombine** | If these parts vary independently, what possibilities have we overlooked? | Unseen combinations the same capabilities already support. | Stopping at the first familiar recipe. |
 | **Indistinguishable worlds** | Can situations look identical to the machine while needing different actions? | Dropped distinctions across the world/machine boundary. | Confusing passing internal checks with external truth. |
-| **Enforcement trace** | If every component succeeds locally, where can the failure be stopped anyway, and with what knowledge? | Whether a guarantee is verified and enforced or merely named. | Whiteboard boxes with no code enforcing them. |
+| **Enforcement trace** | If every component succeeds locally, where can the failure be stopped anyway, and with what knowledge? | Whether a guarantee is verified and enforced, or only named. | Whiteboard boxes with no code enforcing them. |
 | **Cancel the future** | What breaks if change Z is needed? What do we regret if Z never happens? | Generativity vs. central planning. | Paying for imaginary futures, or locking in irreversible loss. |
 
 Do not ask every question on a typo fix or a routine endpoint. Pick the one that could change what you build next. Remember the limit of doing this alone in a conference room: you cannot counterfactual your way into local knowledge you do not hold. Gary Klein's Critical Decision Method addresses that gap by interviewing practitioners about tough, non-routine cases rather than asking them to summarize their rules in the abstract. As Klein and his colleagues wrote, *"Incidents that are nonroutine or difficult are usually the richest source of data about the capabilities of highly skilled personnel,"* because experts *"rely on subtle perceptual cues and assessments of rapidly changing events that were not easily articulated."*[^klein-cdm] Walking through an actual hard call surfaces the *mētis*: the local cue that flipped their decision, a dimension you would never have invented from a whiteboard.
@@ -177,7 +177,7 @@ Coding agents drop translation cost, and the risk shows up right away: *cheap ge
 
 What cheap code *does* give us is a lab for testing design boundaries. You can sketch competing solutions, have agents build them against data, hit them with a requirement withheld until after they run, and watch which bends versus which breaks. You can write metamorphic tests (varying an input along one dimension and checking what changes and what stays fixed) to turn counterfactuals into automated checks.[^metamorphic] Then you keep the rules, the checks, and the counterexamples you learned, and delete the code you don't need.
 
-I think part of what Hickey calls "the job of designing" is learning to notice when two things happen together only because nobody's tried changing one of them. We can afford to try that a lot more often now.
+I think part of what Hickey calls "the job of designing" is learning to notice when two things happen together only because nobody's tried changing one of them. We can afford to try that more often now.
 
 ## Sources and notes
 
@@ -205,4 +205,4 @@ I think part of what Hickey calls "the job of designing" is learning to notice w
 
 [^metamorphic]: Tsong Yueh Chen et al., ["Metamorphic Testing: A Review of Challenges and Opportunities"](https://dl.acm.org/doi/10.1145/3143561), *ACM Computing Surveys* 51, no. 1 (2018): Article 4.
 
-[^moving-niche]: For the other two essays in this trio—how shifting niches and delayed selection unbundle packaged polish from usefulness, and how teams operate once coding stops being the bottleneck—see [When Polish and Usefulness Come Apart](/posts/when-polish-and-usefulness-come-apart/) and [Squeezing the Balloon](/posts/squeezing-the-balloon/).
+[^moving-niche]: For the other two essays in this trio—how shifting niches unbundle packaged polish from usefulness, and how teams operate once coding stops being the bottleneck—see [When Polish and Usefulness Come Apart](/posts/when-polish-and-usefulness-come-apart/) and [Squeezing the Balloon](/posts/squeezing-the-balloon/).
