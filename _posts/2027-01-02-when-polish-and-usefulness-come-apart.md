@@ -1,6 +1,6 @@
 ---
 title: "When Polish and Usefulness Come Apart"
-date: 2027-01-01 12:00:00 -0500
+date: 2027-01-02 08:30:00 -0500
 author: muness
 toc: true
 comments: true

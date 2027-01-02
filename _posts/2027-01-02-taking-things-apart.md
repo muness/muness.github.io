@@ -1,6 +1,6 @@
 ---
 title: "Taking Things Apart"
-date: 2026-12-31 12:00:00 -0500
+date: 2027-01-02 08:00:00 -0500
 author: muness
 toc: true
 comments: true
