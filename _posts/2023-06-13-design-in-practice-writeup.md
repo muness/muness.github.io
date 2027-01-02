@@ -1,7 +1,7 @@
 ---
 comments: true
 date: 2023-06-13 16:40:00 +0500
-updated: 2027-01-02
+updated: 2027-01-01
 author: muness
 title: 'Design in Practice: A Writeup'
 ---
