@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img">
+  <defs>
+    <linearGradient id="gBefore" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="45%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="gSqueezed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="42%" stop-color="#E2E8F0"/>
+      <stop offset="72%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+    <linearGradient id="gEven" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#BBF7D0"/>
+    </linearGradient>
+</defs>
+  <rect width="1080" height="1350" fill="#FFFFFF"/>
+  
+  <text x="64" y="84" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1.4" fill="#64748B">WHEN CODE GETS CHEAP · 1 / 6</text>
+  <text x="64" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-0.8" fill="#1F2937">Squeezing the balloon</text>
+  <text x="64" y="210" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#475569">Speeding up coding does not speed up delivery when the bottleneck moved</text>
+
+  <text x="235" y="294" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8" fill="#64748B">POLICY &amp; SPECS</text>
+  <text x="510" y="294" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8" fill="#64748B">CODING</text>
+  <text x="824" y="294" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8" fill="#64748B">PR REVIEW, SMEs &amp; OPS</text>
+
+  <!-- Band 1 -->
+  <rect x="64" y="312" width="952" height="248" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="92" y="352" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1F2937">1. Before coding agents: pressure bulged in engineering</text>
+  <path d="M 126.0 439.4 L 145.1 421.0 L 164.3 411.9 L 183.4 406.5 L 202.5 405.3 L 221.7 403.8 L 240.8 402.0 L 260.0 399.9 L 279.1 397.4 L 298.2 394.5 L 317.4 391.4 L 336.5 388.0 L 355.6 384.5 L 374.8 380.9 L 393.9 377.5 L 413.0 374.2 L 432.2 371.3 L 451.3 369.0 L 470.5 367.3 L 489.6 366.3 L 508.7 366.0 L 527.9 366.6 L 547.0 367.9 L 566.1 369.9 L 585.3 372.4 L 604.4 375.5 L 623.5 378.8 L 642.7 382.4 L 661.8 385.9 L 681.0 389.4 L 700.1 392.7 L 719.2 395.7 L 738.4 398.4 L 757.5 400.8 L 776.6 402.8 L 795.8 404.5 L 814.9 405.8 L 834.0 406.9 L 853.2 407.7 L 872.3 408.4 L 891.5 409.1 L 910.6 411.6 L 929.7 417.0 L 948.9 426.6 L 968.0 456.0 L 968.0 456.0 L 948.9 485.4 L 929.7 495.0 L 910.6 500.4 L 891.5 502.9 L 872.3 503.6 L 853.2 504.3 L 834.0 505.1 L 814.9 506.2 L 795.8 507.5 L 776.6 509.2 L 757.5 511.2 L 738.4 513.6 L 719.2 516.3 L 700.1 519.3 L 681.0 522.6 L 661.8 526.1 L 642.7 529.6 L 623.5 533.2 L 604.4 536.5 L 585.3 539.6 L 566.1 542.1 L 547.0 544.1 L 527.9 545.4 L 508.7 546.0 L 489.6 545.7 L 470.5 544.7 L 451.3 543.0 L 432.2 540.7 L 413.0 537.8 L 393.9 534.5 L 374.8 531.1 L 355.6 527.5 L 336.5 524.0 L 317.4 520.6 L 298.2 517.5 L 279.1 514.6 L 260.0 512.1 L 240.8 510.0 L 221.7 508.2 L 202.5 506.7 L 183.4 505.5 L 164.3 500.1 L 145.1 491.0 L 126.0 472.6 Z" fill="url(#gBefore)" stroke="#334155" stroke-width="3"/>
+  <path d="M 100 444 Q 94 456 100 468 L 120 472 L 120 440 Z" fill="#F1F5F9" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/><rect x="118" y="442" width="8" height="28" rx="3" fill="#E2E8F0" stroke="#334155" stroke-width="2.5"/>
+  <text x="235" y="449" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1F2937">Domain policy</text>
+  <text x="235" y="476" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#475569">Specs &amp; rules</text>
+  <text x="510" y="429" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#92400E">Engineering</text>
+  <text x="510" y="456" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="0.8" fill="#B45309">OLD BOTTLENECK</text>
+  <text x="510" y="484" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#78350F">Slow to write code</text>
+  <text x="832" y="449" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1F2937">Review &amp; Ops</text>
+  <text x="832" y="476" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#475569">Paced by build speed</text>
+
+  <!-- Band 2 -->
+  <rect x="64" y="582" width="952" height="318" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="92" y="622" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1F2937">2. Squeezed by agents: bulge slams into review, SMEs &amp; ops</text>
+  <path d="M 126.0 737.8 L 145.1 718.2 L 164.3 709.7 L 183.4 706.2 L 202.5 707.8 L 221.7 709.6 L 240.8 711.8 L 260.0 714.1 L 279.1 716.6 L 298.2 719.2 L 317.4 721.8 L 336.5 724.5 L 355.6 727.0 L 374.8 729.4 L 393.9 731.6 L 413.0 733.6 L 432.2 735.3 L 451.3 736.6 L 470.5 737.5 L 489.6 738.0 L 508.7 736.4 L 527.9 732.2 L 547.0 727.1 L 566.1 721.3 L 585.3 715.1 L 604.4 708.7 L 623.5 702.2 L 642.7 695.7 L 661.8 689.3 L 681.0 683.2 L 700.1 677.4 L 719.2 672.0 L 738.4 667.2 L 757.5 662.9 L 776.6 659.3 L 795.8 656.3 L 814.9 654.1 L 834.0 652.7 L 853.2 652.0 L 872.3 652.2 L 891.5 653.6 L 910.6 660.1 L 929.7 673.3 L 948.9 695.4 L 968.0 756.0 L 968.0 756.0 L 948.9 816.6 L 929.7 838.7 L 910.6 851.9 L 891.5 858.4 L 872.3 859.8 L 853.2 860.0 L 834.0 859.3 L 814.9 857.9 L 795.8 855.7 L 776.6 852.7 L 757.5 849.1 L 738.4 844.8 L 719.2 840.0 L 700.1 834.6 L 681.0 828.8 L 661.8 822.7 L 642.7 816.3 L 623.5 809.8 L 604.4 803.3 L 585.3 796.9 L 566.1 790.7 L 547.0 784.9 L 527.9 779.8 L 508.7 775.6 L 489.6 774.0 L 470.5 774.5 L 451.3 775.4 L 432.2 776.7 L 413.0 778.4 L 393.9 780.4 L 374.8 782.6 L 355.6 785.0 L 336.5 787.5 L 317.4 790.2 L 298.2 792.8 L 279.1 795.4 L 260.0 797.9 L 240.8 800.2 L 221.7 802.4 L 202.5 804.2 L 183.4 805.8 L 164.3 802.3 L 145.1 793.8 L 126.0 774.2 Z" fill="url(#gSqueezed)" stroke="#9A3412" stroke-width="3"/>
+  <path d="M 100 744 Q 94 756 100 768 L 120 772 L 120 740 Z" fill="#F1F5F9" stroke="#9A3412" stroke-width="2.5" stroke-linejoin="round"/><rect x="118" y="742" width="8" height="28" rx="3" fill="#E2E8F0" stroke="#9A3412" stroke-width="2.5"/>
+  <line x1="794.8" y1="635.9" x2="791.7" y2="618.1" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/><line x1="864.6" y1="637.6" x2="869.0" y2="620.2" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/><line x1="932.0" y1="662.5" x2="943.6" y2="648.8" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/><line x1="977.5" y1="706.4" x2="993.9" y2="699.1" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/><line x1="992.0" y1="756.0" x2="1010.0" y2="756.0" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/><line x1="977.5" y1="805.6" x2="993.9" y2="812.9" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/><line x1="927.4" y1="852.1" x2="938.5" y2="866.3" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/><line x1="858.9" y1="875.3" x2="862.7" y2="892.9" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/><line x1="789.1" y1="875.3" x2="785.3" y2="892.9" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/>
+
+  <text x="488" y="660" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1F2937">Squeezed by coding agents</text>
+  <line x1="488" y1="670" x2="488" y2="718" stroke="#1F2937" stroke-width="3"/>
+  <polygon points="480,712 496,712 488,726" fill="#1F2937"/>
+  <line x1="488" y1="840" x2="488" y2="794" stroke="#1F2937" stroke-width="3"/>
+  <polygon points="480,800 496,800 488,786" fill="#1F2937"/>
+  <text x="488" y="866" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#334155">Flood of generated PRs pushed right</text>
+  <text x="562" y="764" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9A3412">&gt;&gt;&gt;</text>
+
+  <text x="235" y="751" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2937">Unverified scope</text>
+  <text x="235" y="777" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#475569">Batched ops</text>
+
+  <text x="802" y="718" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#7C2D12">PR Review, SMEs &amp; Ops</text>
+  <text x="802" y="745" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="0.8" fill="#B45309">NEW BOTTLENECK</text>
+  <text x="802" y="775" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#7C2D12">Senior engineers buried in diffs</text>
+  <text x="802" y="801" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#7C2D12">Ungraded ops queues · stalled</text>
+
+  <!-- Band 3 -->
+  <rect x="64" y="922" width="952" height="196" rx="16" fill="#F0FDF4" stroke="#15803D" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="92" y="962" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1F2937">3. Move with the constraint: finish one subassembly at a time</text>
+  <path d="M 126.0 1021.2 L 145.1 1002.9 L 164.3 994.4 L 183.4 990.0 L 202.5 990.0 L 221.7 990.0 L 240.8 990.0 L 260.0 990.0 L 279.1 990.0 L 298.2 990.0 L 317.4 990.0 L 336.5 990.0 L 355.6 990.0 L 374.8 990.0 L 393.9 990.0 L 413.0 990.0 L 432.2 990.0 L 451.3 990.0 L 470.5 990.0 L 489.6 990.0 L 508.7 990.0 L 527.9 990.0 L 547.0 990.0 L 566.1 990.0 L 585.3 990.0 L 604.4 990.0 L 623.5 990.0 L 642.7 990.0 L 661.8 990.0 L 681.0 990.0 L 700.1 990.0 L 719.2 990.0 L 738.4 990.0 L 757.5 990.0 L 776.6 990.0 L 795.8 990.0 L 814.9 990.0 L 834.0 990.0 L 853.2 990.0 L 872.3 990.0 L 891.5 990.2 L 910.6 992.5 L 929.7 997.8 L 948.9 1007.5 L 968.0 1038.0 L 968.0 1038.0 L 948.9 1068.5 L 929.7 1078.2 L 910.6 1083.5 L 891.5 1085.8 L 872.3 1086.0 L 853.2 1086.0 L 834.0 1086.0 L 814.9 1086.0 L 795.8 1086.0 L 776.6 1086.0 L 757.5 1086.0 L 738.4 1086.0 L 719.2 1086.0 L 700.1 1086.0 L 681.0 1086.0 L 661.8 1086.0 L 642.7 1086.0 L 623.5 1086.0 L 604.4 1086.0 L 585.3 1086.0 L 566.1 1086.0 L 547.0 1086.0 L 527.9 1086.0 L 508.7 1086.0 L 489.6 1086.0 L 470.5 1086.0 L 451.3 1086.0 L 432.2 1086.0 L 413.0 1086.0 L 393.9 1086.0 L 374.8 1086.0 L 355.6 1086.0 L 336.5 1086.0 L 317.4 1086.0 L 298.2 1086.0 L 279.1 1086.0 L 260.0 1086.0 L 240.8 1086.0 L 221.7 1086.0 L 202.5 1086.0 L 183.4 1086.0 L 164.3 1081.6 L 145.1 1073.1 L 126.0 1054.8 Z" fill="url(#gEven)" stroke="#15803D" stroke-width="3"/>
+  <path d="M 100 1026 Q 94 1038 100 1050 L 120 1054 L 120 1022 Z" fill="#F1F5F9" stroke="#15803D" stroke-width="2.5" stroke-linejoin="round"/><rect x="118" y="1024" width="8" height="28" rx="3" fill="#E2E8F0" stroke="#15803D" stroke-width="2.5"/>
+  <text x="252" y="1032" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#14532D">One subassembly</text>
+  <text x="252" y="1058" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#166534">Plain fields</text>
+  <text x="386" y="1044" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#15803D">→</text>
+  <text x="550" y="1032" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#14532D">Shared review &amp; checks</text>
+  <text x="550" y="1058" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#166534">Review UI · live capture</text>
+  <text x="710" y="1044" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#15803D">→</text>
+  <text x="836" y="1032" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#14532D">Done first</text>
+  <text x="836" y="1058" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#166534">Then start the next</text>
+
+  <line x1="64" y1="1148" x2="1016" y2="1148" stroke="#1F2937" stroke-width="3"/>
+  <text x="64" y="1206" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1F2937">Theory of Constraints: an hour saved off the bottleneck is a mirage.</text>
+  <text x="64" y="1244" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1F2937">Speeding up code only widens the queue downstream.</text>
+
+</svg>

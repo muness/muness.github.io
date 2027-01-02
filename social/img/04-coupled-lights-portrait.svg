@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img">
+  <defs></defs>
+  <rect width="1080" height="1350" fill="#FFFFFF"/>
+  
+  <text x="64" y="84" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1.4" fill="#64748B">WHEN CODE GETS CHEAP · 4 / 6</text>
+  <text x="64" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-0.8" fill="#1F2937">Why decoupling beats</text>
+  <text x="64" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-0.8" fill="#1F2937">predicting the future</text>
+  <text x="64" y="270" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#475569">100 coupled variables converging to fit (ON = misfit, OFF = fit)</text>
+
+  <!-- Band 1 -->
+  <rect x="64" y="318" width="952" height="226" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5"/>
+  <text x="96" y="362" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="0.6" fill="#475569">1. UNCOUPLED — 100 ISOLATED LIGHTS</text>
+  <circle cx="144" cy="434" r="28" fill="#ECFDF5" stroke="#15803D" stroke-width="3.5"/>
+  <text x="144" y="442" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#166534">off</text>
+  <circle cx="228" cy="434" r="28" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5"/>
+  <text x="228" y="442" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#92400E">ON</text>
+  <circle cx="312" cy="434" r="28" fill="#ECFDF5" stroke="#15803D" stroke-width="3.5"/>
+  <text x="312" y="442" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#166534">off</text>
+  <circle cx="396" cy="434" r="28" fill="#ECFDF5" stroke="#15803D" stroke-width="3.5"/>
+  <text x="396" y="442" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#166534">off</text>
+  <line x1="478" y1="380" x2="478" y2="516" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="514" y="424" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#1F2937">~2 seconds</text>
+  <text x="514" y="462" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#475569">Each bulb settles alone (2¹ s).</text>
+  <text x="514" y="494" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#64748B">Unrealistic: design decisions interact.</text>
+
+  <!-- Band 2 -->
+  <rect x="64" y="568" width="952" height="252" rx="16" fill="#FFF7ED" stroke="#C2410C" stroke-width="3"/>
+  <text x="96" y="612" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="0.6" fill="#9A3412">2. FULLY COUPLED — 100 INTERCONNECTED LIGHTS</text>
+  <line x1="144" y1="680" x2="264" y2="658" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <line x1="144" y1="680" x2="264" y2="758" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <line x1="144" y1="680" x2="394" y2="708" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <line x1="264" y1="658" x2="394" y2="708" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <line x1="264" y1="758" x2="394" y2="708" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <line x1="264" y1="658" x2="264" y2="758" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <circle cx="144" cy="680" r="28" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5"/>
+  <text x="144" y="688" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#92400E">ON</text>
+  <circle cx="264" cy="658" r="28" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5"/>
+  <text x="264" y="666" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#92400E">ON</text>
+  <circle cx="264" cy="758" r="28" fill="#F8FAFC" stroke="#475569" stroke-width="3"/>
+  <text x="264" y="766" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#475569">off</text>
+  <circle cx="394" cy="708" r="28" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5"/>
+  <text x="394" y="716" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#92400E">ON</text>
+  <line x1="478" y1="636" x2="478" y2="790" stroke="#FDBA74" stroke-width="2"/>
+  <text x="514" y="684" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#9A3412">~10²² years</text>
+  <text x="514" y="724" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#7C2D12">Older than the universe (2¹⁰⁰ s).</text>
+  <text x="514" y="758" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#475569">Any lit bulb relights the rest.</text>
+  <text x="514" y="788" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#475569">The system never finishes adapting.</text>
+
+  <!-- Band 3 -->
+  <rect x="64" y="844" width="952" height="266" rx="16" fill="#F0FDF4" stroke="#15803D" stroke-width="3"/>
+  <text x="96" y="888" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="0.6" fill="#166534">3. INDEPENDENT SUBSYSTEMS — 10 CLUSTERS OF 10</text>
+  <rect x="94" y="914" width="172" height="164" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="180" y="942" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#166534">Cluster A (settled)</text>
+  <line x1="138" y1="986" x2="222" y2="986" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="138" y1="986" x2="180" y2="1044" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="222" y1="986" x2="180" y2="1044" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="138" cy="986" r="20" fill="#ECFDF5" stroke="#15803D" stroke-width="3"/>
+  <text x="138" y="992" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#166534">off</text>
+  <circle cx="222" cy="986" r="20" fill="#ECFDF5" stroke="#15803D" stroke-width="3"/>
+  <text x="222" y="992" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#166534">off</text>
+  <circle cx="180" cy="1044" r="20" fill="#ECFDF5" stroke="#15803D" stroke-width="3"/>
+  <text x="180" y="1050" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#166534">off</text>
+
+  <rect x="282" y="914" width="172" height="164" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="368" y="942" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#92400E">Cluster B (adapting)</text>
+  <line x1="326" y1="986" x2="410" y2="986" stroke="#B45309" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="326" y1="986" x2="368" y2="1044" stroke="#B45309" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="410" y1="986" x2="368" y2="1044" stroke="#B45309" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="326" cy="986" r="20" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="326" y="992" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#92400E">ON</text>
+  <circle cx="410" cy="986" r="20" fill="#F8FAFC" stroke="#475569" stroke-width="2.5"/>
+  <text x="410" y="992" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#475569">off</text>
+  <circle cx="368" cy="1044" r="20" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="368" y="1050" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#92400E">ON</text>
+
+  <line x1="478" y1="914" x2="478" y2="1078" stroke="#86EFAC" stroke-width="2"/>
+  <text x="514" y="966" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#166534">~15 minutes</text>
+  <text x="514" y="1006" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#14532D">Clusters settle independently (2¹⁰ s).</text>
+  <text x="514" y="1040" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#475569">When requirements shift in B,</text>
+  <text x="514" y="1070" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#475569">A stays dark.</text>
+
+  <line x1="64" y1="1148" x2="1016" y2="1148" stroke="#1F2937" stroke-width="3"/>
+  <text x="64" y="1206" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1F2937">Boundaries exist to localize change</text>
+  <text x="64" y="1244" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#1F2937">when you cannot predict what moves next.</text>
+
+</svg>
